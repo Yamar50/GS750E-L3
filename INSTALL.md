@@ -92,7 +92,22 @@ scp -O GS750E_V1.0.1.8.bix root@192.168.1.1:/tmp/
 ssh root@192.168.1.1
 ```
 
-Stop the RAM UI with `/etc/init.d/gs750e-luci stop`. Run this block on the switch. It checks the board, release, stock file length and digest, and whether the UI mounts are gone. The `-T -n -F` dry run cannot establish compatibility because the vendor image lacks OpenWrt metadata. Press Enter to cancel if there is any other error or uncertainty. Type `RESTORE` only when ready to write the verified file.
+Stop LuCI in the SSH session and check whether its RAM mounts remain.
+
+```sh
+cd /
+/etc/init.d/gs750e-luci stop
+sleep 2
+awk '$2 == "/usr" || $2 == "/www" { print $2 }' /proc/mounts
+```
+
+**If the check prints nothing, continue to the preflight below.** If it prints `/usr` or `/www`, a process may still be using files from the RAM bundle. Leave the mounts in place and follow these steps.
+
+- Run `/etc/init.d/gs750e-luci disable && sync && reboot` over SSH to restart with LuCI autostart disabled.
+- **Rebooting clears the file in `/tmp`.** Once the same GS750E is back, repeat the `scp` and `ssh` commands above to transfer the stock firmware again.
+- Repeat the stop and mount check. Abort if a mount remains. If you decide to keep OpenWrt and had LuCI autostart enabled, use `/etc/init.d/gs750e-luci enable` to re-enable it for the next boot.
+
+**Preflight.** Run this block on the switch. It checks the board, release, stock file length and digest, and whether the UI mounts are gone. The `-T -n -F` dry run cannot establish compatibility because the vendor image lacks OpenWrt metadata. Press Enter to cancel if there is any other error or uncertainty. Type `RESTORE` only when ready to write the verified file.
 
 ```sh
 (
@@ -112,6 +127,10 @@ Stop the RAM UI with `/etc/init.d/gs750e-luci stop`. Run this block on the switc
 )
 ```
 
-Wait through the reboot even if SSH disconnects. Check the previous stock IP, a DHCP lease matching the MAC on an isolated network, or `192.168.0.239` after a reset. Adjust the PC address if needed. Verify the MAC and **1.0.1.8** in the NETGEAR UI. Set the password, save settings, reboot and check persistence and L2 forwarding. If needed, use the stock UI to return to the original vendor version before restoring a compatible backup. Verify VLANs and LAGs before reconnecting parallel links. Restore the PC's network settings.
+After `Commencing upgrade`, SSH may report `Connection failed` and disconnect. **Keep power connected and do not repeat the write.** In our test the NETGEAR login page returned about two minutes after writing started. Check the previous stock IP, a DHCP lease matching the MAC on an isolated network, or `192.168.0.239` after a reset. Adjust the PC address if needed. Verify the MAC and **1.0.1.8** in the NETGEAR UI. Set the admin password, reboot from the management UI and sign in again with the new password.
+
+Connect a second isolated endpoint to port 3. Give it a different IP on the same subnet as the management PC, for example `192.168.0.3/24` if the PC uses `192.168.0.2/24`. Check ping in both directions between the endpoints.
+
+If needed, use the stock UI to return to the original vendor version before restoring a compatible backup. Verify VLANs and LAGs before reconnecting parallel links. Restore the PC's network settings.
 
 Record all five outcomes without publishing credentials or device identifiers. If the switch fails to boot, stop and refer to the [device recovery notes](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html).
