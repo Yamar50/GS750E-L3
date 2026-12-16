@@ -1,6 +1,6 @@
 # Building and validating GS750E-L3
 
-Use the [complete source archive](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) from Releases. The Git tree omits the large archives under `upstream/`. The release contains both the editable project and all nine pinned input archives. Check its outer SHA-256 first.
+Use the [complete source archive](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-source.tar.zst) from Releases. The Git tree omits the large archives under `upstream/`. The release contains both the editable project and all nine pinned input archives. Check its outer SHA-256 first.
 
 Use Ubuntu 24.04 or a comparable case-sensitive Linux system with a fresh unprivileged build account. Allow at least 32 GiB of free space. Use absolute paths without spaces. No vendor image, switch backup or pre-existing key is needed. Install build prerequisites as administrator.
 
@@ -12,11 +12,12 @@ sudo apt-get install build-essential clang flex bison g++ gawk gettext git libnc
   ca-certificates jq time
 ```
 
-Build as the unprivileged user. The final argument must name a new directory.
+Build as the unprivileged user. Start in the download directory. The commands extract the RC1 sources into a new directory, skipping the original top-level folder. The build script creates the `work` directory.
 
 ```sh
-tar --zstd -xf openwrt-gs750e-1.0.0-rc1-source.tar.zst
-cd openwrt-gs750e-1.0.0-rc1
+mkdir GS750E-L3-1.0.0-rc1
+tar --zstd -xf GS750E-L3-1.0.0-rc1-source.tar.zst -C GS750E-L3-1.0.0-rc1 --strip-components=1
+cd GS750E-L3-1.0.0-rc1
 sha256sum --quiet -c SHA256SUMS
 JOBS=3 bash build.sh "$PWD/work"
 python3 tools/verify.py work/dist/*-sysupgrade.bin work/dist/*.tar.gz

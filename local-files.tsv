@@ -1,13 +1,13 @@
 Path	Basis	Terms	SHA256
 .gitattributes	project	MIT for original work only, preserve embedded upstream terms	fb25a78a6381f5646d71aacea4486f6aeeeb03c4d71740227011024be0d20a8f
 .gitignore	project	MIT for original work only, preserve embedded upstream terms	c226d0cf2f301f95c8754fd924c85efca5eb8c2b142b3b8d10f2aa9f6dd498e4
-BUILD.md	project	MIT for original work only, preserve embedded upstream terms	dcd221544403f0543f59e3256df3526b97e1f02c3e07f86217f92504ef2dc814
+BUILD.md	project	MIT for original work only, preserve embedded upstream terms	aad0e49fcceb6d1f4a687144d772538de9189323df602a3e87b6afbe8d2a5bd7
 INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	252fbde8d49a132b62a5db610a75edd250f89b2837c0f29f7110d095b73af3b2
 INSTALL.md	project	MIT for original work only, preserve embedded upstream terms	5c673fcfe671d7e592794af75bb13779a0fd5305858831edc65da18491ff16ab
 L3.ja.md	project	MIT for original work only, preserve embedded upstream terms	95e2a0c7084c0f62dc86da3a429e78ef14e9568aca99e4425a605446f653e524
 L3.md	project	MIT for original work only, preserve embedded upstream terms	e7cc24cb5a5a6ef670f775a9ddc567faf3b398efce52c90915b871c0bb0c56d8
-LICENSE	notices	See individual texts	257373b942a69255b8f21f1ae92a880b0b69349eb9594e74227a0d5952c2d533
-LICENSES.md	project	MIT for original work only, preserve embedded upstream terms	324760f5af9cd3bf22261a5279be56f7f154b0c32ec58efcafa6b159ef12e093
+LICENSE	notices	See individual texts	6b503f213c84ff95c57f328e1ad430828f6775d45d943b098d52c93b5b6c9317
+LICENSES.md	project	MIT for original work only, preserve embedded upstream terms	b2d01efc0d7801bc7f4bea81c4ea5d9dc98432f6e4c83aa11d0b4c5b80d5adac
 LICENSES/Apache-2.0.txt	notices	See individual texts	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 LICENSES/GPL-2.0.txt	notices	See individual texts	0d5bf346df9e635a29dcdddf832dc5b002ca6cdc1c5c9c6c567d2a61bb0c5c15
 LICENSES/LGPL-2.1.txt	notices	See individual texts	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
@@ -17,8 +17,8 @@ LICENSES/ca-copyright.txt	notices	See individual texts	1ae033c4679e4440848d2fcf6
 LUCI.ja.md	project	MIT for original work only, preserve embedded upstream terms	43e736081d44d108d7218d31f76069c6f1ea89a475504951081218c2ecbb30e8
 LUCI.md	project	MIT for original work only, preserve embedded upstream terms	da660f3479811edb766d40ffbb07ccf54ee7e48a41fa4e04c5f48d0a294aa42e
 OPERATE.md	project	MIT for original work only, preserve embedded upstream terms	71d27981dfb40e0cbb08b0d03b771dfa8430d0aa585fc76331c8d7ed6582ff0e
-README.ja.md	project	MIT for original work only, preserve embedded upstream terms	f96a00d485858a4355e7f04220656fd745419ed60de33cd663155535c0ba7c4e
-README.md	project	MIT for original work only, preserve embedded upstream terms	6d81e87fa997d8268e460efc56deedaaa934eb3576d31c10447dbe7978f8e328
+README.ja.md	project	MIT for original work only, preserve embedded upstream terms	dd9f2920cc081aedd822cfeae7e332c60e65e4de8c6f11af69ab42d244229070
+README.md	project	MIT for original work only, preserve embedded upstream terms	f624687692c1affbffe24cbde452cf3bba1093d043bfc79828a10949509266a3
 REUSE.md	project	MIT for original work only, preserve embedded upstream terms	be54fbc0f34610d8b59820b5c533eaf8e8f3ce2df38f279ccdf899fd979148c7
 SUPPLEMENT.txt	notices	See individual texts	e1f3f666103476a209a25da8fc0235e6d143a916611add8c32a36fb1acc21457
 THIRD-PARTY-NOTICES.txt	notices	See individual texts	e90ff612183a3806d06f9fbc928029a6d375016f8cf2bb98a3614be0d5981fcd

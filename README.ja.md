@@ -1,6 +1,6 @@
 # GS750E-L3 — OpenWrtでNETGEAR GS750EをL3スイッチにする
 
-[English](README.md) · **日本語** · [編集用ソース](openwrt-gs750e-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/GS750E-L3/releases/tag/v1.0.0-rc1) · [導入から純正ファームウェアへの復帰まで](INSTALL.ja.md)
+[English](README.md) · **日本語** · [編集用ソース](GS750E-L3-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/GS750E-L3/releases/tag/v1.0.0-rc1) · [導入から純正ファームウェアへの復帰まで](INSTALL.ja.md)
 
 GS750E-L3は、NETGEAR GS750E用の非公式ファームウェアです。スイッチのASIC（RTL8393M）を使って、信頼するVLAN間でIPv4とIPv6を転送します。OpenWrt `r38580-87b6393560` と Linux `6.18.64` を使用します。
 
@@ -50,4 +50,4 @@ printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-l
 
 Yamar50がOpenAI Codexの支援を受けて開発した非公式版です。無保証で提供します。独自の文書とMIT表記のコードには[MITライセンス](MIT.txt)、Linuxドライバー修正と経路管理プログラムには[GPL-2.0](GPL-2.0.txt)を適用します。LuCIなどの第三者コードは個別のライセンスと権利表示に従います。
 
-[ライセンス一覧](LICENSES.md) · [第三者の権利表示](THIRD-PARTY-NOTICES.txt) · [追加の権利表示](SUPPLEMENT.txt) · [対応ソース一式](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [ビルド手順](BUILD.md) · [チェックサム](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/SHA256SUMS)
+[ライセンス一覧](LICENSES.md) · [第三者の権利表示](THIRD-PARTY-NOTICES.txt) · [追加の権利表示](SUPPLEMENT.txt) · [対応ソース一式](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-source.tar.zst) · [ビルド手順](BUILD.md) · [チェックサム](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/SHA256SUMS)

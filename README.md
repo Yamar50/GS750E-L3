@@ -1,6 +1,6 @@
 # GS750E-L3 — OpenWrt-based Layer 3 Switch Firmware
 
-**English** · [日本語](README.ja.md) · [Editable sources](openwrt-gs750e-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/GS750E-L3/releases/tag/v1.0.0-rc1) · [Install and return to stock](INSTALL.md) · [日本語の導入・復旧手順](INSTALL.ja.md)
+**English** · [日本語](README.ja.md) · [Editable sources](GS750E-L3-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/GS750E-L3/releases/tag/v1.0.0-rc1) · [Install and return to stock](INSTALL.md) · [日本語の導入・復旧手順](INSTALL.ja.md)
 
 GS750E-L3 is unofficial firmware for the NETGEAR GS750E. It adds hardware-assisted IPv4 and IPv6 routing between trusted VLANs. It targets the RTL8393M and uses OpenWrt `r38580-87b6393560` with Linux `6.18.64`.
 
@@ -50,4 +50,4 @@ Use copper ports 1–48. SFP ports 49 and 50 are out of scope. ASIC forwarding c
 
 Yamar50 developed this unofficial project with assistance from OpenAI Codex. Provided without warranty. The original documentation and MIT-marked code use the [MIT license](MIT.txt). The Linux driver changes and on-link manager use [GPL-2.0](GPL-2.0.txt). Third-party code, including LuCI, retains its individual licenses and notices.
 
-[License map](LICENSES.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Additional notices](SUPPLEMENT.txt) · [Corresponding source](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [Build](BUILD.md) · [Checksums](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/SHA256SUMS)
+[License map](LICENSES.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Additional notices](SUPPLEMENT.txt) · [Corresponding source](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-source.tar.zst) · [Build](BUILD.md) · [Checksums](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/SHA256SUMS)
