@@ -6,7 +6,7 @@ GS750E-L3は、NETGEAR GS750E用の非公式ファームウェアです。スイ
 
 ## LuCIの置き場所と配信元の指定方法
 
-**GS750E-L3でLuCIを使う場合は、[GS750E-L3-1.0.0-rc1-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
+**LuCIの配信元には、[GitHub上のRC1用ファイル](https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/bundles/GS750E-L3-1.0.0-rc1-luci.tar.gz)をそのまま指定できます。** 自分で配信する場合は、このファイルを展開せずWebサーバーに置きます。フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
 
 導入途中で使う公式OpenWrt 24.10.0にはLuCIが含まれているため、この準備は不要です。
 

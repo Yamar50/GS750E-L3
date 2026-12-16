@@ -2,7 +2,7 @@
 
 [English](LUCI.md) · [導入手順](INSTALL.ja.md) · [ASIC L3](L3.ja.md)
 
-**GS750E-L3でLuCIを使う場合は、[GS750E-L3-1.0.0-rc1-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
+**LuCIの配信元には、[GitHub上のRC1用ファイル](https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/bundles/GS750E-L3-1.0.0-rc1-luci.tar.gz)をそのまま指定できます。** 自分で配信する場合は、このファイルを展開せずWebサーバーに置きます。フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
 
 導入途中で使う公式OpenWrt 24.10.0にはLuCIが含まれているため、この準備は不要です。
 
@@ -37,12 +37,12 @@ echo '2bdf90b99e1bb826913c91dc54002eea3767528eab95881002a3f963b4ef4085  /tmp/gs7
 
 ## 2. 配信元を指定し、自動起動を有効にする
 
-LAN内のNASやPC、またはインターネット上のWebサーバーに配布ファイルを置きます。管理PCから直接転送する場合は、ここを飛ばして「配信サーバーなしで手動起動する」へ進んでください。
+GS750Eからインターネットに接続できる場合は、次の例をそのままスイッチのSSH画面で実行できます。配信用のPCは不要です。初期IPのままPCと直結していて外部に接続できない場合は、下の「配信サーバーなしで手動起動する」に進んでください。
 
-例として公開ディレクトリが `/var/www/html` なら、`/var/www/html/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz` に置きます。**スイッチのSSH画面で** 下の例を実際のダウンロードURLに置き換えて実行します。手動転送した `/tmp/gs750e-luci.tar.gz` が残っているとURLより優先されるので、先に別名に変更してください。
+LAN内のNASやPCから配信する場合は、例のURLだけを置き換えます。公開ディレクトリが `/var/www/html` なら、例えば `/var/www/html/gs750e/GS750E-L3-1.0.0-rc1-luci.tar.gz` に置きます。手動転送した `/tmp/gs750e-luci.tar.gz` があるとURLより優先されるので、先に別名に変更してください。
 
 ```sh
-printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
+printf '%s\n' 'https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/bundles/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
 /sbin/gs750e-luci-external probe &&
     /etc/init.d/gs750e-luci enable &&
     /etc/init.d/gs750e-luci start

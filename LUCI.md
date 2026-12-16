@@ -2,7 +2,7 @@
 
 [日本語](LUCI.ja.md) · [Install](INSTALL.md) · [ASIC L3](L3.md)
 
-**To use LuCI with GS750E-L3, place [GS750E-L3-1.0.0-rc1-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz) on an external web server without unpacking it.** To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
+**The switch can fetch the [RC1 LuCI bundle directly from GitHub](https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/bundles/GS750E-L3-1.0.0-rc1-luci.tar.gz).** To host it yourself, serve the same file without unpacking it. To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
 
 The official OpenWrt 24.10.0 image used during installation includes LuCI and needs no external web server.
 
@@ -37,12 +37,12 @@ echo '2bdf90b99e1bb826913c91dc54002eea3767528eab95881002a3f963b4ef4085  /tmp/gs7
 
 ## 2. Set the bundle URL and enable automatic startup
 
-Use a NAS or PC on your LAN or an Internet web server. For a manual upload, skip this step and follow “Manual startup without a server” below.
+If the switch can access the Internet, run this example as written in its SSH session. No separate hosting PC is required. For a directly attached PC and switch with no Internet access, skip to “Manual startup without a server” below.
 
-For example, if the web root is `/var/www/html`, place the bundle at `/var/www/html/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz`. On the switch, replace the example with the actual file URL. Rename any existing manual upload at `/tmp/gs750e-luci.tar.gz` first because it takes precedence over the URL.
+To use a NAS or PC on your LAN, replace only the URL. With a web root of `/var/www/html`, for example, place the file at `/var/www/html/gs750e/GS750E-L3-1.0.0-rc1-luci.tar.gz`. Rename any manual upload at `/tmp/gs750e-luci.tar.gz` first because it takes precedence over the URL.
 
 ```sh
-printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
+printf '%s\n' 'https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/bundles/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
 /sbin/gs750e-luci-external probe &&
     /etc/init.d/gs750e-luci enable &&
     /etc/init.d/gs750e-luci start
