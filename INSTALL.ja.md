@@ -1,27 +1,27 @@
-# GS750Eを純正からOpenWrtへ移行し、純正に戻す
+# GS750Eを純正ファームウェアからOpenWrtをインストールし、再度純正ファームウェアに戻す手順
 
 [English](INSTALL.md) · [概要](README.ja.md) · [LuCI](LUCI.ja.md) · [ASIC L3](L3.ja.md) · [ライセンス](LICENSES.md)
 
-対象は **NETGEAR GS750E**、導入先は **v1.0.0-rc1** です。純正のWeb画面で公式OpenWrtを導入し、その管理画面で本プロジェクト版に更新します。手順5は純正に戻す場合だけ行います。
+対象は **NETGEAR GS750E**、導入先は **v1.0.0-rc1** です。純正ファームウェアの管理画面で公式OpenWrtを導入し、その管理画面で本プロジェクト版に更新します。手順5は純正ファームウェアに戻す場合だけ行います。
 
 | 段階 | 使用する画面 | 選択するファイル | 再起動後の確認 |
 |---|---|---|---|
-| 1 | NETGEAR | [純正1.0.1.8](https://kb.netgear.com/000063004/GS750E-Firmware-version-1-0-1-8) のZIP内の `GS750E_V1.0.1.8.bix` | 純正 1.0.1.8 |
-| 2 | NETGEAR | [公式OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix) | LuCIで24.10.0 |
+| 1 | NETGEAR | 純正ファームウェア1.0.1.8（`GS750E_V1.0.1.8.bix`）<br>※NETGEARの公式Webサイト等から入手してください。 | 純正ファームウェア1.0.1.8 |
+| 2 | NETGEAR | [公式OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | LuCIで24.10.0 |
 | 3 | 公式OpenWrtのLuCI | [GS750E用 sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | SSHで `1.0.0-rc1` |
 | 4 | SSHと任意のLuCI | 書き込みなし | 管理・転送・再起動 |
-| 5 | 本プロジェクト版のSSH | 手順1の純正 `GS750E_V1.0.1.8.bix` | 純正 1.0.1.8とL2転送 |
+| 5 | 本プロジェクト版のSSH | 手順1の `GS750E_V1.0.1.8.bix` | 純正ファームウェア1.0.1.8とL2転送 |
 
 ## 準備
 
-- **設定は消去されます。** 純正で管理IP、機種、MAC、ファームウェア版、VLANとLAGの構成を控えます。**System → Maintenance → Save Configuration** から設定をPCに保存します。バックアップや鍵を公開しないでください。
+- **設定は消去されます。** 純正ファームウェアの管理画面で管理IP、機種、MAC、ファームウェア版、VLANとLAGの構成を控えます。**System → Maintenance → Save Configuration** から設定をPCに保存します。バックアップや鍵を公開しないでください。
 - ダウンロードを先に済ませます。予備機を使い、管理PCとスイッチの **2番ポート** を1本だけで直結します。LAG・迂回線・上位回線は外します。別のネットワークやVPN経由で同じアドレスへ到達する場合は作業を中止します。
-- 純正は現在の管理IPで開きます。工場出荷状態でDHCPサーバーがなければ、PCを `192.168.0.2/24` にし、[192.168.0.239](http://192.168.0.239/) に接続します。初期パスワードの変更が求められたら設定します。
+- 現在の管理IPで管理画面を開きます。工場出荷状態でDHCPサーバーがなければ、PCを `192.168.0.2/24` にし、[192.168.0.239](http://192.168.0.239/) に接続します。初期パスワードの変更が求められたら設定します。
 - 各段階で機種とファイルを再確認します。**更新中は電源を切らず、ケーブルも抜かず、二重に送信しません。** 電源断や誤った書き込みで起動できなくなる場合があります。管理画面の切断だけで成否を判断しないでください。
 
 ### PCでファイルを照合する
 
-純正ZIPを展開し、3ファイルを同じフォルダーに置きます。次はmacOSの例です。Linuxでは `sha256sum` を使えます。値が異なる場合は書き込まず、配布元を確認してください。
+純正ファームウェアのZIPファイルを展開し、3ファイルを同じフォルダーに置きます。次はmacOSの例です。Linuxでは `sha256sum` を使えます。値が異なる場合は書き込まず、配布元を確認してください。
 
 ```sh
 shasum -a 256 GS750E_V1.0.1.8.bix openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix openwrt-gs750e-1.0.0-rc1-sysupgrade.bin
@@ -33,19 +33,19 @@ c385266b34030527f84c4cdcf6acdbc51cad16fd1e3136cba8552fd076602297  openwrt-24.10.
 386c6b54c8227279dc0b8a47f0d096865e76fcdcb536b41ee98d412076ee12fc  openwrt-gs750e-1.0.0-rc1-sysupgrade.bin
 ```
 
-[NETGEARの配布ページ](https://kb.netgear.com/000063004/GS750E-Firmware-version-1-0-1-8) · [公式OpenWrtのSHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [GitHub版のSHA-256](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)
+[公式OpenWrtのSHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [GitHub版のSHA-256](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)
 
 ## 1. 純正ファームウェアを1.0.1.8にする
 
-すでに1.0.1.8なら手順2へ進みます。1.0.1.10以降からのWeb導入では、[OpenWrtの機種別導入情報](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html)に従い、先に純正1.0.1.8へ戻します。
+すでに1.0.1.8なら手順2へ進みます。1.0.1.10以降からのWeb導入では、[OpenWrtの機種別導入情報](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html)に従い、先に純正ファームウェア1.0.1.8へ戻します。
 
-1. [純正の更新画面](https://www.downloads.netgear.com/files/GDC/GS750E/GS750E_UM_EN.pdf#page=64)で **System → Maintenance → Firmware Upgrade** を開きます。
+1. 純正ファームウェアの管理画面で **System → Maintenance → Firmware Upgrade** を開きます。
 2. **Browse** で `GS750E_V1.0.1.8.bix` を選び、**Apply** を押します。
 3. 自動再起動後、同じ個体にログインし、ホーム画面で **1.0.1.8** と確認します。更新が拒否された場合は止めてください。
 
 ## 2. OpenWrt.orgの公式版を導入する
 
-1. 同じ **Firmware Upgrade** 画面で、今度は `openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix` を選びます。純正画面で `sysupgrade.bin` は使えません。
+1. 同じ **Firmware Upgrade** 画面で、今度は `openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix` を選びます。純正ファームウェアの管理画面で `sysupgrade.bin` は使えません。
 2. **Apply** を押し、更新と再起動が完了するまで待ちます。管理PCの有線側を `192.168.1.2/24` に変更します。ゲートウェイは不要です。
 3. [192.168.1.1](http://192.168.1.1/) でLuCIにログインします。**Status → Overview** で機種が **NETGEAR GS750E**、ファームウェアが **OpenWrt 24.10.0** であることを確認します。ここでは隔離を保ち、次の更新にだけ使います。
 
@@ -81,18 +81,18 @@ ubus call service list '{"name":"ustpd"}'
 
 **ASICでの転送を試す場合**は管理用の2番を維持し、3番・4番に独立した試験端末を1台ずつ接続します。別々のVLANとサブネットを用意し、各端末のゲートウェイを対応するスイッチ側IPに設定します。相互通信を許可するVLANだけを[ASIC L3設定](L3.ja.md)で選び、IPv4とIPv6それぞれで端末間通信の前後のASICカウンターを比較します。管理IPへのpingや経路の表示だけでは判定できません。試験後は管理PC以外を外します。
 
-## 5. 純正1.0.1.8に戻す
+## 5. 純正ファームウェア1.0.1.8に戻す
 
-**この節だけはOpenWrtの設定を破棄し、機種検査を強制的に通す操作を含みます。** 純正ファイルにはOpenWrtのメタデータがありません。機種違い、ファイル破損、電源断で起動不能になる恐れがあります。復旧手段を確保した予備のGS750Eでだけ実行します。更新時のエラー回避や他の機種・別の版には使用しないでください。
+**この節だけはOpenWrtの設定を破棄し、機種検査を強制的に通す操作を含みます。** 純正ファームウェアにはOpenWrtのメタデータがありません。機種違い、ファイル破損、電源断で起動不能になる恐れがあります。復旧手段を確保した予備のGS750Eでだけ実行します。更新時のエラー回避や他の機種・別の版には使用しないでください。
 
-1. 必要なOpenWrt設定をPCへ退避します。PCと2番の直結だけに戻します。管理PCから次の手順で、メーカーのZIPから取り出した純正ファイルをRAMへ送ります。**公式OpenWrtの `factory.bix` は純正復帰用ではありません。**
+1. 必要なOpenWrt設定をPCへ退避します。PCと2番の直結だけに戻します。管理PCから次の手順で、ZIPから取り出した純正ファームウェアをRAMへ送ります。**公式OpenWrtの `factory.bix` は純正ファームウェアへの復帰用ではありません。**
 
 ```sh
 scp -O GS750E_V1.0.1.8.bix root@192.168.1.1:/tmp/
 ssh root@192.168.1.1
 ```
 
-2. SSHで `/etc/init.d/gs750e-luci stop` を実行し、RAM版LuCIを停止します。次のブロックをスイッチ側でまとめて実行します。機種、実行中の版、純正ファイルの長さとハッシュ、LuCIのマウント解除を確認します。`-T -n -F` は書き込まない予行です。**強制受理は互換性の証明になりません。** メタデータ欠落以外の異常や対象の疑いがあれば、空のままEnterで中止します。書き込む場合だけ、確認表示の後で `RESTORE` と入力します。
+2. SSHで `/etc/init.d/gs750e-luci stop` を実行し、RAM版LuCIを停止します。次のブロックをスイッチ側でまとめて実行します。機種、実行中の版、純正ファームウェアのサイズとハッシュ、LuCIのマウント解除を確認します。`-T -n -F` は書き込まない予行です。**強制受理は互換性の証明になりません。** メタデータ欠落以外の異常や対象の疑いがあれば、空のままEnterで中止します。書き込む場合だけ、確認表示の後で `RESTORE` と入力します。
 
 ```sh
 (
@@ -112,8 +112,8 @@ ssh root@192.168.1.1
 )
 ```
 
-3. SSHが切れても電源を維持し、再起動を待ちます。純正の前回の管理IP、隔離したDHCP環境なら同じMACのリース、初期状態なら `192.168.0.239` を確認します。必要に応じてPCを `192.168.0.2/24` に戻します。
-4. 純正Web画面にログインし、同じMACと **1.0.1.8** を確認します。パスワードを設定し、設定の保存と再起動後の維持、L2転送を確認します。元の純正版が異なる場合は必要に応じて純正Webから元の版に戻し、互換性のある純正バックアップだけを復元します。VLANとLAGを確認するまでは並列の配線を戻しません。最後にPCのIP設定も作業前の状態に戻します。
+3. SSHが切れても電源を維持し、再起動を待ちます。純正ファームウェアで使用していた管理IP、隔離したDHCP環境なら同じMACのリース、初期状態なら `192.168.0.239` を確認します。必要に応じてPCを `192.168.0.2/24` に戻します。
+4. 純正ファームウェアの管理画面にログインし、同じMACと **1.0.1.8** を確認します。パスワードを設定し、設定の保存と再起動後の維持、L2転送を確認します。元の純正ファームウェアが別のバージョンであれば、必要に応じて管理画面から元の版に戻し、互換性のある設定だけを復元します。VLANとLAGを確認するまでは並列の配線を戻しません。最後にPCのIP設定も作業前の状態に戻します。
 
 起動しない場合は書き込みを繰り返さず、[機種別の復旧情報](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html)を参照してください。初期化ボタンだけではOSは入れ替わりません。
 
@@ -121,10 +121,10 @@ ssh root@192.168.1.1
 
 | 項目 | 結果・備考 |
 |---|---|
-| 1. 純正1.0.1.8の版数 | |
+| 1. 純正ファームウェア1.0.1.8の確認 | |
 | 2. 公式OpenWrtの機種・版数 | |
 | 3. GitHub版の版数・SHA-256 | |
 | 4. L2・LuCI・再起動・必要に応じてIPv4/IPv6 ASIC転送 | |
-| 5. 純正復帰・再起動後の設定保持・L2転送・PC設定復元 | |
+| 5. 純正ファームウェアへの復帰・再起動後の設定保持・L2転送・PC設定復元 | |
 
 公開時はMAC、シリアル、個別のネットワーク設定や認証情報を含めないでください。

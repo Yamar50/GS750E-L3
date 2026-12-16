@@ -6,8 +6,8 @@ For **NETGEAR GS750E** and **v1.0.0-rc1** only. Start with the NETGEAR interface
 
 | Step | Where | File to select | After reboot |
 |---|---|---|---|
-| 1 | NETGEAR | `GS750E_V1.0.1.8.bix` inside [the vendor ZIP](https://kb.netgear.com/000063004/GS750E-Firmware-version-1-0-1-8) | NETGEAR 1.0.1.8 |
-| 2 | NETGEAR | [Official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix) | LuCI reports 24.10.0 |
+| 1 | NETGEAR | `GS750E_V1.0.1.8.bix` inside the vendor ZIP<br>Obtain the stock firmware from the official NETGEAR website or another trusted source. | NETGEAR 1.0.1.8 |
+| 2 | NETGEAR | [Official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt download page and SHA-256 checksums](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | LuCI reports 24.10.0 |
 | 3 | Official OpenWrt LuCI | [GitHub sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | SSH reports `1.0.0-rc1` |
 | 4 | SSH and optional LuCI | No firmware write | Check switching and persistence |
 | 5 | SSH on this release | The NETGEAR file from step 1 | Check stock firmware and switching |
@@ -32,11 +32,11 @@ c385266b34030527f84c4cdcf6acdbc51cad16fd1e3136cba8552fd076602297  openwrt-24.10.
 386c6b54c8227279dc0b8a47f0d096865e76fcdcb536b41ee98d412076ee12fc  openwrt-gs750e-1.0.0-rc1-sysupgrade.bin
 ```
 
-[NETGEAR download](https://kb.netgear.com/000063004/GS750E-Firmware-version-1-0-1-8) · [OpenWrt SHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [Release SHA-256](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)
+[OpenWrt SHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [Release SHA-256](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)
 
 ## 1. Start from NETGEAR 1.0.1.8
 
-Skip this step if already on 1.0.1.8. The [upstream device notes](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html) specify downgrading from 1.0.1.10 or later before the web installation. In the [NETGEAR interface](https://www.downloads.netgear.com/files/GDC/GS750E/GS750E_UM_EN.pdf#page=64), choose **System → Maintenance → Firmware Upgrade → Browse** and select `GS750E_V1.0.1.8.bix`. Click **Apply**. After the reboot verify **1.0.1.8** and the MAC on the home page. Stop if the switch refuses the file.
+Skip this step if already on 1.0.1.8. The [upstream device notes](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html) specify downgrading from 1.0.1.10 or later before the web installation. In the NETGEAR interface, choose **System → Maintenance → Firmware Upgrade → Browse** and select `GS750E_V1.0.1.8.bix`. Click **Apply**. After the reboot verify **1.0.1.8** and the MAC on the home page. Stop if the switch refuses the file.
 
 ## 2. Install official OpenWrt
 

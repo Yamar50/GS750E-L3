@@ -25,8 +25,8 @@ printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' >
 
 | Step | Interface and download |
 |---|---|
-| 1 | In the vendor UI, switch to [NETGEAR 1.0.1.8](https://kb.netgear.com/000063004/GS750E-Firmware-version-1-0-1-8) if needed. |
-| 2 | In that same UI, install the [official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix). |
+| 1 | In the vendor UI, switch to NETGEAR firmware 1.0.1.8 if needed.<br>Obtain the stock firmware from the official NETGEAR website or another trusted source. |
+| 2 | In that same UI, install the [official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix).<br>[OpenWrt download page and SHA-256 checksums](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) |
 | 3 | In official OpenWrt LuCI, install [this release's sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin). Clear **Keep settings**. |
 | 4 | Connect over SSH, run `passwd` and check version, L2 traffic, management and recovery after reboot. |
 | 5 | To return to stock, use the NETGEAR image from step 1 and the return procedure below. |
