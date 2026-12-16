@@ -38,8 +38,9 @@ Read the [full instructions, checksums, verification and return procedure](INSTA
 | Link aggregation | The LACP transmit fix selects the intended physical port. A multicast database fix handles duplicate operations on non-primary LAG members. |
 | RSTP | A patched `ustpd` provides bridge and port status, LAG policy and scoped forwarding database updates. Set up the bridge before adding redundant links. |
 | LuCI | Optional matching RAM bundle with ASIC route counters, RSTP, ports and system resources. Custom panels use Japanese labels. |
+| SFP (ports 49 and 50) | We verified bidirectional traffic at 1 Gbps full duplex with an RJ45 SFP-GE-T module in each slot, one at a time. [Test procedure and results](INSTALL.md#sfp) |
 
-Use copper ports 1–48. SFP ports 49 and 50 are out of scope. ASIC forwarding can bypass CPU firewall rules. Only enable [routing](L3.md) between mutually trusted networks. There is no NAT or firewall acceleration.
+ASIC forwarding can bypass CPU firewall rules. Only enable [routing](L3.md) between mutually trusted networks. There is no NAT or firewall acceleration.
 
 ## Credits and licenses
 

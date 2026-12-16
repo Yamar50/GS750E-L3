@@ -68,6 +68,19 @@ ubus call service list '{"name":"ustpd"}'
 - Attach a second isolated endpoint to port 3 with `192.168.1.3/24`. Allow ICMP on that endpoint and run `ping -c 5 192.168.1.3` from the PC. After [HTTP setup and LuCI startup](LUCI.md), open [http://192.168.1.1/](http://192.168.1.1/), log in and check the port status. Reboot the switch, then verify the version, password and L2 traffic again. A manually loaded UI needs to be transferred again.
 - For an ASIC test, keep management on port 2. Use separate trusted VLANs on ports 3 and 4 with one endpoint each and a switch gateway in each subnet. Follow the [routing guide](L3.md) and compare hardware counters before and after IPv4 and IPv6 traffic between endpoints. Pinging only the switch cannot demonstrate offload. Disconnect test endpoints afterwards.
 
+### SFP
+
+To check port 49 or 50, keep the management PC on port 2. Insert a gigabit RJ45 SFP module into the slot and move the test endpoint from port 3 to its RJ45 jack. Check the link icon and 1 Gbps full-duplex status in LuCI, then repeat the ping between the two endpoints.
+
+We tested one SFP-GE-T module in each slot in turn on GS750E-L3 1.0.0-rc1. The endpoints used IPv6 link-local addresses for Layer 2 forwarding. Each TCP result is the receiver's throughput over five seconds, measured separately in each direction.
+
+| Slot | Link | Ping (both directions combined) | TCP from SFP endpoint | TCP to SFP endpoint |
+|---|---|---|---|---|
+| 49 | 1 Gbps full duplex | 20/20 | 927.2 Mbps | 920.5 Mbps |
+| 50 | 1 Gbps full duplex | 20/20 | 927.2 Mbps | 923.9 Mbps |
+
+Optical modules, simultaneous use of both slots and ASIC routing through SFP ports remain untested.
+
 ## 5. Return to NETGEAR 1.0.1.8
 
 **This operation erases OpenWrt and overrides its metadata check. A wrong image or power failure can make the switch unbootable.** Use only the identified spare GS750E with recovery available. Never use this procedure as a workaround for a failed OpenWrt upgrade. Save any needed OpenWrt settings off the device. Leave only the management PC on port 2.
