@@ -1,6 +1,6 @@
 # GS750E-L3 · Reused components and modifications
 
-See [the license map](LICENSES.md), [change inventory](changes.tsv) and [source build](BUILD.md). The changes described below accompany the v1.0.0-rc1 firmware. The documentation and inventory are maintained separately from the published firmware hashes.
+See [the license map](LICENSES.md), [change inventory](changes.tsv) and [source build](BUILD.md). The changes described below accompany the v1.0.0 firmware. The documentation and inventory are maintained separately from the published firmware hashes.
 
 - OpenWrt `87b6393560` supplies the GS750E board definition, kernel integration and Realtek drivers. The two driver patches retain the Linux file terms. The original C sources are in the OpenWrt tree under `target/linux/realtek/files-6.18/drivers/net/`. Use the OpenWrt build rules and the supplied sources to rebuild the kernel and runtime.
 - OpenWrt ustp `1be05eb1` provides the RSTP implementation. Apply the three transformations in the order in `build.sh`. The init integration follows the OpenWrt ustp package. The MD5 attribution and terms are in [the notices](THIRD-PARTY-NOTICES.txt).

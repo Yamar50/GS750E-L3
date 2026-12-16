@@ -2,7 +2,7 @@
 
 [English](LUCI.md) · [導入手順](INSTALL.ja.md) · [ASIC L3](L3.ja.md)
 
-**LuCIの配信元には、[GitHub上のRC1用ファイル](https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/bundles/GS750E-L3-1.0.0-rc1-luci.tar.gz)をそのまま指定できます。** 自分で配信する場合は、このファイルを展開せずWebサーバーに置きます。フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
+**LuCIの配信元には、[GitHubのLuCI配布ファイル](https://raw.githubusercontent.com/Yamar50/GS750E-L3/v1.0.0/bundles/GS750E-L3-1.0.0-luci.tar.gz)をそのまま指定できます。** 自分で配信する場合は、このファイルを展開せずWebサーバーに置きます。フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
 
 導入途中で使う公式OpenWrt 24.10.0にはLuCIが含まれているため、この準備は不要です。
 
@@ -15,16 +15,16 @@
 管理PCのブラウザー  → http://管理IP/ → GS750EのLuCI
 ```
 
-## 1. RC1の起動スクリプトを更新する（初回のみ）
+## 1. LuCIの起動スクリプトを更新する（初回のみ）
 
-RC1の配布イメージに入っている起動スクリプトは、スイッチ内部からの接続だけを受け付けます。次の操作で管理IPのHTTP（80番）に変更します。ファームウェアの再書き込みは不要です。自動起動と手動起動のどちらでも、この設定を先に行います。
+GS750E-L3の配布イメージに入っている起動スクリプトは、スイッチ内部からの接続だけを受け付けます。次の操作で管理IPのHTTP（80番）に変更します。ファームウェアの再書き込みは不要です。自動起動と手動起動のどちらでも、この設定を先に行います。
 
 **管理PCで** `ssh root@192.168.1.1` を実行し、まだrootパスワードを設定していなければスイッチで `passwd` を実行します。すでにLuCIが動いている場合は `/etc/init.d/gs750e-luci stop` で停止します。既存のHTTPS待受設定や独自の起動スクリプトは自動で上書きしません。
 
-**管理PCの別のターミナルで** [起動スクリプト](https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/gs750e-luci-external)を取得し、転送します。次の例はcurlとOpenSSHを使います。
+**管理PCの別のターミナルで** [起動スクリプト](https://raw.githubusercontent.com/Yamar50/GS750E-L3/v1.0.0/gs750e-luci-external)を取得し、転送します。次の例はcurlとOpenSSHを使います。
 
 ```sh
-curl -fL https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/gs750e-luci-external -o gs750e-luci-external &&
+curl -fL https://raw.githubusercontent.com/Yamar50/GS750E-L3/v1.0.0/gs750e-luci-external -o gs750e-luci-external &&
     scp -O gs750e-luci-external root@192.168.1.1:/tmp/gs750e-luci-external
 ```
 
@@ -39,10 +39,10 @@ echo '2bdf90b99e1bb826913c91dc54002eea3767528eab95881002a3f963b4ef4085  /tmp/gs7
 
 GS750Eからインターネットに接続できる場合は、次の例をそのままスイッチのSSH画面で実行できます。配信用のPCは不要です。初期IPのままPCと直結していて外部に接続できない場合は、下の「配信サーバーなしで手動起動する」に進んでください。
 
-LAN内のNASやPCから配信する場合は、例のURLだけを置き換えます。公開ディレクトリが `/var/www/html` なら、例えば `/var/www/html/gs750e/GS750E-L3-1.0.0-rc1-luci.tar.gz` に置きます。手動転送した `/tmp/gs750e-luci.tar.gz` があるとURLより優先されるので、先に別名に変更してください。
+LAN内のNASやPCから配信する場合は、例のURLだけを置き換えます。公開ディレクトリが `/var/www/html` なら、例えば `/var/www/html/gs750e/GS750E-L3-1.0.0-luci.tar.gz` に置きます。手動転送した `/tmp/gs750e-luci.tar.gz` があるとURLより優先されるので、先に別名に変更してください。
 
 ```sh
-printf '%s\n' 'https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/bundles/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
+printf '%s\n' 'https://raw.githubusercontent.com/Yamar50/GS750E-L3/v1.0.0/bundles/GS750E-L3-1.0.0-luci.tar.gz' > /etc/gs750e-luci.url
 /sbin/gs750e-luci-external probe &&
     /etc/init.d/gs750e-luci enable &&
     /etc/init.d/gs750e-luci start
@@ -69,7 +69,7 @@ logread -e gs750e-luci
 | 項目 | 必要な条件 |
 |---|---|
 | 配信機能 | 静的ファイルをHTTPまたはHTTPSで配信できること。NASはWebサーバー機能を有効にします。SMB共有だけでは取得できません。外部公開にはHTTPSを使います。 |
-| 置くファイル | [GS750E-L3-1.0.0-rc1-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz) 1個です。582,888バイトのまま、展開・再圧縮せずに置きます。スイッチに登録されたSHA-256と一致する必要があります。 |
+| 置くファイル | [GS750E-L3-1.0.0-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0/GS750E-L3-1.0.0-luci.tar.gz) 1個です。582,888バイトのまま、展開・再圧縮せずに置きます。スイッチに登録されたSHA-256と一致する必要があります。 |
 | URL | ブラウザーのログインやCookieを要求せず、直接ファイルを返す固定URL。共有ページ、期限付きリンク、HTMLのダウンロード画面は避けます。パスワードやトークンはURLに書きません。 |
 | 経路 | **GS750Eの管理IPから**配信元へ到達できること。サブネット外ならゲートウェイまたは経路、ホスト名ならDNS、宛先ポートへの通信許可が必要です。管理PCでの閲覧だけでは判定できません。 |
 | HTTPS | URLのホスト名に合った証明書と、GS750Eが信頼するCAまでの証明書チェーン、証明書の有効期間内のシステム時刻が必要です。起動直後の時刻同期にも注意してください。 |
@@ -88,7 +88,7 @@ LuCIの起動を見送り、スイッチ本体の起動と転送は続きます�
 1の設定を済ませ、ファームウェアと同じリリースのLuCIファイルを `SHA256SUMS` と照合します。ファイルを保存したディレクトリで、**管理PCから** 次を実行します。転送先のファイル名は変更しないでください。
 
 ```sh
-scp -O GS750E-L3-1.0.0-rc1-luci.tar.gz root@192.168.1.1:/tmp/gs750e-luci.tar.gz
+scp -O GS750E-L3-1.0.0-luci.tar.gz root@192.168.1.1:/tmp/gs750e-luci.tar.gz
 ssh root@192.168.1.1 '/sbin/gs750e-luci-external probe && /etc/init.d/gs750e-luci start'
 ```
 

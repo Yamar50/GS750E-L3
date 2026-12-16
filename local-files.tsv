@@ -1,29 +1,29 @@
 Path	Basis	Terms	SHA256
 .gitattributes	project	MIT for original work only, preserve embedded upstream terms	fb25a78a6381f5646d71aacea4486f6aeeeb03c4d71740227011024be0d20a8f
 .gitignore	project	MIT for original work only, preserve embedded upstream terms	c226d0cf2f301f95c8754fd924c85efca5eb8c2b142b3b8d10f2aa9f6dd498e4
-BUILD.md	project	MIT for original work only, preserve embedded upstream terms	aad0e49fcceb6d1f4a687144d772538de9189323df602a3e87b6afbe8d2a5bd7
-INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	9099fc8673b58879e7349303a7bd13aaa63323770cfc0ce3d201ed2174f7b333
-INSTALL.md	project	MIT for original work only, preserve embedded upstream terms	584093f2692326a8fefa9cb142b934fd9952ecf2973bad7ed5f914dfd29d090f
+BUILD.md	project	MIT for original work only, preserve embedded upstream terms	cd371f30917ba61f3b230d1ca81694d6bf70faaefe85937a52e04b9ef3c60d07
+INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	9b5a6652a68197e037b206db9c17d174d98c1edde85ab4dd1d8077c3c6692e03
+INSTALL.md	project	MIT for original work only, preserve embedded upstream terms	3a41cc7983fae4ce078a0f9a562b32fa035aba86e13561f9b902975ee799f712
 L3.ja.md	project	MIT for original work only, preserve embedded upstream terms	95e2a0c7084c0f62dc86da3a429e78ef14e9568aca99e4425a605446f653e524
 L3.md	project	MIT for original work only, preserve embedded upstream terms	e7cc24cb5a5a6ef670f775a9ddc567faf3b398efce52c90915b871c0bb0c56d8
 LICENSE	notices	See individual texts	6b503f213c84ff95c57f328e1ad430828f6775d45d943b098d52c93b5b6c9317
-LICENSES.md	project	MIT for original work only, preserve embedded upstream terms	b2d01efc0d7801bc7f4bea81c4ea5d9dc98432f6e4c83aa11d0b4c5b80d5adac
+LICENSES.md	project	MIT for original work only, preserve embedded upstream terms	e345ead70cc61f2a600814a8a492c7a03b4852ecbfd23e64503ea8cd171cedae
 LICENSES/Apache-2.0.txt	notices	See individual texts	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 LICENSES/GPL-2.0.txt	notices	See individual texts	0d5bf346df9e635a29dcdddf832dc5b002ca6cdc1c5c9c6c567d2a61bb0c5c15
 LICENSES/LGPL-2.1.txt	notices	See individual texts	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
 LICENSES/LuCI-NOTICE.txt	notices	See individual texts	0f815375cd41a2cd9f297bcd640eb174af287ba2f3ae0262382f4b0c3ee5c9f2
 LICENSES/MIT.txt	notices	See individual texts	11e99cd42f2a3c3ecdadf0613056eec06dfc196d6238b23f7dc0602b516f7e3f
 LICENSES/ca-copyright.txt	notices	See individual texts	1ae033c4679e4440848d2fcf6bc8e57d4da2644662775f401e2fede57862674c
-LUCI.ja.md	project	MIT for original work only, preserve embedded upstream terms	d2f8399e8f2d3a8d5b2f3546ae44f4ec061e8436c9a8377e0c60e3760b941336
-LUCI.md	project	MIT for original work only, preserve embedded upstream terms	c354cff025c994552c8250ca0d5e4f45e229070ef8e9566a42975e6749b7ece3
+LUCI.ja.md	project	MIT for original work only, preserve embedded upstream terms	1dd3f12f8d0d498fff875ff22deda7bd236f9147b41e9255a72a1674072053c4
+LUCI.md	project	MIT for original work only, preserve embedded upstream terms	76c16d33b53942ff39cd67558a5eff4275554bd04caa2a5663b5ca491249ad65
 OPERATE.md	project	MIT for original work only, preserve embedded upstream terms	71d27981dfb40e0cbb08b0d03b771dfa8430d0aa585fc76331c8d7ed6582ff0e
-README.ja.md	project	MIT for original work only, preserve embedded upstream terms	0bdb10ee5ab467435317658776dfde0e9ef3b0b78eeeea71b28a613514451cd2
-README.md	project	MIT for original work only, preserve embedded upstream terms	3504a69cc7289c9befc5d104cbd63c65942bcf958352573e1fcebcaac24fb484
-REUSE.md	project	MIT for original work only, preserve embedded upstream terms	be54fbc0f34610d8b59820b5c533eaf8e8f3ce2df38f279ccdf899fd979148c7
+README.ja.md	project	MIT for original work only, preserve embedded upstream terms	aab61beea7175b42d645368884d6c6a39e2e83f38323e8441358c64059a139f1
+README.md	project	MIT for original work only, preserve embedded upstream terms	3481c08b2afc7e8d54a2c1416218f1e54b5a9f50c4174a8ef058a82a7f1a8638
+REUSE.md	project	MIT for original work only, preserve embedded upstream terms	0efeb76c8ae177e1af7fd801adf1920d0b5db6f2b70c6ee33652d10fd1950e39
 SUPPLEMENT.txt	notices	See individual texts	e1f3f666103476a209a25da8fc0235e6d143a916611add8c32a36fb1acc21457
 THIRD-PARTY-NOTICES.txt	notices	See individual texts	e90ff612183a3806d06f9fbc928029a6d375016f8cf2bb98a3614be0d5981fcd
-build.sh	declared	MIT	d9cee768e61b744f24a1f84602d1d520d5a3da80262b5dc6aaf1879a6646c64e
-changes.tsv	inventory	Metadata, underlying component terms apply	9641df246e82b2d4858eab558deca77903fbde08f27e82b78d7da23c9682be9d
+build.sh	declared	MIT	7295eb706d81df26cc2612198e839e3159df35d9c6164c056bbfa26d89415c55
+changes.tsv	inventory	Metadata, underlying component terms apply	e43025dfbe84bf5395c21b718c23d068b92d6ca3afe1d959794300cc3a499f53
 graphics.tsv	inventory	Metadata, underlying component terms apply	1a5959a01098452f697d5df32c8f7a6dfce6ab3ecd7fc2be4301d54b21bbdd23
 luci/app/usr/share/luci/menu.d/luci-app-gs750e-l3.json	view	See LuCI and project notices in REUSE.md	28e54db320b205bca4ac3c91b61aa704d13428e01ae4a2d29f2878449c6451d7
 luci/app/usr/share/luci/menu.d/luci-app-gs750e-ports.json	view	See LuCI and project notices in REUSE.md	9330d26dcf6fc4a50898dfe3d86bdb612d464b3c5a6862744533f74be2fc3e2f
@@ -53,7 +53,7 @@ overlay/etc/gs750e-public	inventory	Metadata, underlying component terms apply	6
 overlay/etc/init.d/gs750e-luci	project	MIT for original work only, preserve embedded upstream terms	7f8523c79efd88f7c5e1ec266374b2f68d6729485d16d8080a0be2cd1797c4d1
 overlay/etc/init.d/ustpd	upstream	OpenWrt ustp GPL-2.0	4cedf2549312ec55e14b6a4339f8bfad65a3578896571515c5243b63289b3c96
 overlay/sbin/bridge-stp	upstream	OpenWrt ustp GPL-2.0	880a3f8920b198b43e83d309a942e875da1edb07cc6d7041f5ce90e75c632556
-overlay/sbin/gs750e-luci-external	declared	MIT	2bdf90b99e1bb826913c91dc54002eea3767528eab95881002a3f963b4ef4085
+overlay/sbin/gs750e-luci-external	project	MIT for original work only, preserve embedded upstream terms	f8afa756aba58982cbdf251d78b12d8121b6ee23707be51839e3ae59a0befede
 package/gs750e-onlinkd/Makefile	declared	GPL-2.0-only	b5f412c213b9cf400890e417a0b045967aaf167aec8c74d48871d56c3449a3f7
 package/gs750e-onlinkd/files/gs750e-onlinkd.init	declared	GPL-2.0-only	572b6555842848e4f32e7f380729c89223a0d2401d82c74c08c2a964f80f67dd
 package/gs750e-onlinkd/files/gs750e_onlink.config	component	GPL-2.0-only	dc387ecc17d519e2f31d0cc240a2ab26ccbb78ff00d75771ac67f801e48344c7
@@ -73,8 +73,9 @@ rstp/ports/policy.inc	declared	GPL-2.0-only	a62a049ad42d461c428b7c6e51e6696ddc8d
 rstp/status/patch.py	component	GPL-2.0, preserve upstream exceptions	75a29642f37c2d42cebc0b54c473815761e97b862ba1d343a4fb5d531b9d0f2d
 rstp/status/snapshot.inc	declared	GPL-2.0-only	38bb5a617ab05548f4fdd134550b0b1af46c31fe4e851f9f254ed3663f59d63f
 symlinks.tsv	inventory	Metadata, underlying component terms apply	5112ac8db554865515bf203350cf870d3cffd33800cdb6744909eb3361770adc
+tools/gs750e-luci-external	declared	MIT	2bdf90b99e1bb826913c91dc54002eea3767528eab95881002a3f963b4ef4085
 tools/image.py	declared	MIT	0f7769014306b1d53e23e8c9f571f0bb115f2e0c7f0dc9e808ce16d02b6a4646
 tools/stage.py	declared	MIT	feb05fb79fec9e5ace4b01abdce7452f1dce95d07ba60b47599ffed714f2eb94
-tools/test_luci_http.py	declared	MIT	b5d0c7598034501f6af9566fe30521cffcfa96a4c99a7c5cd4ec08a566d883e7
+tools/test_luci_http.py	declared	MIT	38ba9d7191eb8bfcd684c144392f8147dc70e899f2ff98879da6aeadadc1c75c
 tools/verify.py	declared	MIT	b21194fd2a97f59db02e2cb06eda0c6e28db77497e285f94c17a43597e98e1f4
 upstream.sha256	inventory	Metadata, underlying component terms apply	15ccf76395906f38f82722df1d750f3b23f8f01b3f357583ef6022915daff53f
