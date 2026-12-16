@@ -9,7 +9,7 @@ For **NETGEAR GS750E** and **v1.0.0-rc1** only. Start with the NETGEAR interface
 | 1. Set the GS750E to stock firmware 1.0.1.8 | Stock firmware web interface | `GS750E_V1.0.1.8.bix` inside the vendor ZIP<br>Obtain the stock firmware from the official NETGEAR website or another trusted source. | Is the GS750E running stock firmware 1.0.1.8? |
 | 2. Install official OpenWrt 24.10.0 | Stock firmware web interface | [Official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt download page and SHA-256 checksums](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | Does the bundled LuCI overview show OpenWrt 24.10.0? |
 | 3. Upgrade to this project’s GitHub release | LuCI included with OpenWrt in step 2 | [GitHub sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | Does `cat /rom/etc/gs750e-public` over SSH show `1.0.0-rc1`? |
-| 4. Check management access, forwarding and operation after reboot | SSH and optional LuCI | No firmware write | Are settings preserved, and do SSH and forwarding between hosts still work? |
+| 4. Check management access, forwarding and operation after reboot | SSH<br>Web interface (only if LuCI is running) | None required | Are settings preserved, and do SSH and forwarding between hosts still work? |
 | 5. Restore stock firmware 1.0.1.8 (optional) | SSH on this release | `GS750E_V1.0.1.8.bix` from step 1 | Is stock firmware 1.0.1.8 running again, and does Layer 2 forwarding work between hosts? |
 
 **Official OpenWrt in step 2 includes LuCI.** Use it for the upgrade in step 3 without setting up an external web server. The GitHub firmware does not include LuCI, so connect over SSH after upgrading. For web management, [load the separate LuCI bundle into RAM](LUCI.md).
@@ -65,7 +65,7 @@ ubus call service list '{"name":"ustpd"}'
 ```
 
 - Expect `netgear,gs750e`, `r38580-87b6393560`, `1.0.0-rc1`, carrier `1`, and speed `1000` with a gigabit peer. The route manager defaults to `0`. Look for `running` set to `true` for the RSTP daemon. Configuring a bridge is a separate step.
-- Attach a second isolated endpoint to port 3 with `192.168.1.3/24`. Allow ICMP on that endpoint and run `ping -c 5 192.168.1.3` from the PC. Check [LuCI login and port status](LUCI.md), reboot the switch, then verify version, password and L2 traffic again. A manually loaded UI needs to be transferred again.
+- Attach a second isolated endpoint to port 3 with `192.168.1.3/24`. Allow ICMP on that endpoint and run `ping -c 5 192.168.1.3` from the PC. If [LuCI](LUCI.md) is running, log in and check the port status. Reboot the switch, then verify the version, password and L2 traffic again. A manually loaded UI needs to be transferred again.
 - For an ASIC test, keep management on port 2. Use separate trusted VLANs on ports 3 and 4 with one endpoint each and a switch gateway in each subnet. Follow the [routing guide](L3.md) and compare hardware counters before and after IPv4 and IPv6 traffic between endpoints. Pinging only the switch cannot demonstrate offload. Disconnect test endpoints afterwards.
 
 ## 5. Return to NETGEAR 1.0.1.8
