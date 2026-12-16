@@ -1,12 +1,39 @@
-**[編集用ソース一式 / Editable source](openwrt-gs750e-project.tar.gz)** · [GitHub Releases](https://github.com/Yamar50/openwrt-gs750e/releases)
-
 # OpenWrt for the NETGEAR GS750E
 
-**English** · [日本語](README.ja.md) · [Download v1.0.0-rc1](https://github.com/Yamar50/openwrt-gs750e/releases/tag/v1.0.0-rc1) · [Build from source](BUILD.md)
+**English** · [日本語](README.ja.md) · [Editable sources](openwrt-gs750e-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/openwrt-gs750e/releases/tag/v1.0.0-rc1) · [Install and return to stock](INSTALL.md) · [日本語の導入・復旧手順](INSTALL.ja.md)
 
 This unofficial build adds hardware-assisted IPv4 and IPv6 routing between trusted VLANs on the GS750E. It targets the RTL8393M and uses OpenWrt `r38580-87b6393560` with Linux `6.18.64`.
 
-**Release candidate.** The component builds have run on GS750E hardware. This exact public image has been checked offline only. Use a spare switch, an isolated management link and a recovery plan. No warranty is provided. This project is independent of NETGEAR and OpenWrt.
+## Where to host LuCI and how to set its URL
+
+**To use LuCI, place [gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) on an external web server without unpacking it.** LuCI does not fit alongside the firmware in flash. The GS750E downloads the file at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
+
+Use a NAS or PC on the LAN, or an HTTPS server on the Internet that the GS750E can reach directly. After installation, set the root password over SSH. Substitute the direct download URL below and run these commands on the switch.
+
+```sh
+printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' > /etc/gs750e-luci.url
+/sbin/gs750e-luci-external probe &&
+    /etc/init.d/gs750e-luci enable &&
+    /etc/init.d/gs750e-luci start
+```
+
+[Server requirements, startup and login](LUCI.md) · [ASIC L3 setup and verification](L3.md)
+
+## Install from NETGEAR firmware
+
+**Stock firmware → official OpenWrt → this GitHub build.** Back up the switch and leave one management cable to port 2. Updates erase settings.
+
+| Step | Interface and download |
+|---|---|
+| 1 | In the vendor UI, switch to [NETGEAR 1.0.1.8](https://kb.netgear.com/000063004/GS750E-Firmware-version-1-0-1-8) if needed. |
+| 2 | In that same UI, install the [official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix). |
+| 3 | In official OpenWrt LuCI, install [this release's sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin). Clear **Keep settings**. |
+| 4 | Connect over SSH, run `passwd` and check version, L2 traffic, management and recovery after reboot. |
+| 5 | To return to stock, use the NETGEAR image from step 1 and the return procedure below. |
+
+Read the [full instructions, checksums, verification and return procedure](INSTALL.md) first. Never send a sysupgrade file to the vendor UI or interrupt an update.
+
+## Features
 
 | Feature | Operation |
 | --- | --- |
@@ -14,39 +41,11 @@ This unofficial build adds hardware-assisted IPv4 and IPv6 routing between trust
 | Link aggregation | The LACP transmit fix selects the intended physical port. A multicast database fix handles duplicate operations on non-primary LAG members. |
 | RSTP | A patched `ustpd` provides bridge and port status, LAG policy and scoped forwarding database updates. Set up the bridge before adding redundant links. |
 | LuCI | Optional matching RAM bundle with ASIC route counters, RSTP, ports and system resources. Custom panels use Japanese labels. |
-| Logging | Normal OpenWrt logging. No periodic port statistics exporter or preset remote log destination. |
 
-Use the 48 copper ports. SFP ports 49 and 50 are outside this release's test scope. Hardware forwarding can bypass CPU firewall rules. Enable it only where all participating networks can communicate freely. This feature does not provide NAT or firewall acceleration.
+Use copper ports 1–48. SFP ports 49 and 50 are out of scope. ASIC forwarding can bypass CPU firewall rules. Only enable [routing](L3.md) between mutually trusted networks. There is no NAT or firewall acceleration.
 
-## Installation
+## Credits and licenses
 
-**The `sysupgrade.bin` file is for OpenWrt only.** Never submit it to the NETGEAR web interface. Keep only one management cable connected. Save the current configuration off-device and obtain a known recovery image before proceeding. Both installation stages discard settings. The default management address is `192.168.1.1`. Use a computer with a static address on the same subnet and no competing route.
+Yamar50 developed this unofficial project with assistance from OpenAI Codex. Provided without warranty. The original documentation and MIT-marked code use the [MIT license](MIT.txt). The Linux driver changes and on-link manager use [GPL-2.0](GPL-2.0.txt). Third-party code, including LuCI, retains its individual licenses and notices.
 
-1. From stock firmware, follow the [upstream GS750E installation notes](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html). The development path used NETGEAR 1.0.1.8 and the [official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix) as an isolated intermediate step. Check the [official SHA-256 list](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums). If the switch already runs compatible OpenWrt, skip this step.
-2. Download the [release](https://github.com/Yamar50/openwrt-gs750e/releases/tag/v1.0.0-rc1) image and `SHA256SUMS`. On your computer, check the digest and transfer the file. On macOS use `shasum -a 256 -c` in place of `sha256sum -c`.
-
-```sh
-grep '  openwrt-gs750e-1.0.0-rc1-sysupgrade.bin$' SHA256SUMS | sha256sum -c - &&
-scp -O openwrt-gs750e-1.0.0-rc1-sysupgrade.bin root@192.168.1.1:/tmp/gs750e.bin
-ssh root@192.168.1.1
-```
-
-3. On the switch, check the model, compare the printed digest with the release digest, and run the platform test. Stop if any check fails. Do not force the upgrade.
-
-```sh
-cat /tmp/sysinfo/board_name
-sha256sum /tmp/gs750e.bin
-sysupgrade -T /tmp/gs750e.bin
-```
-
-4. Only for `netgear,gs750e` after a successful check, run the following command. **This erases settings, including credentials.** Do not interrupt power. Reconnect after boot, verify the new SSH host key and set a unique root password with `passwd` before connecting other cables.
-
-```sh
-[ "$(cat /tmp/sysinfo/board_name)" = netgear,gs750e ] && sysupgrade -T /tmp/gs750e.bin && sysupgrade -n /tmp/gs750e.bin
-```
-
-Check `cat /etc/gs750e-public` for `1.0.0-rc1`. Restore settings selectively. [Configure LuCI and routing](OPERATE.md). For rollback, use a compatible GS750E OpenWrt sysupgrade image after platform validation. A stock or factory file is unsuitable for that step. If OpenWrt is unreachable, consult the upstream board recovery notes.
-
-## Source and credit
-
-The release's **source.tar.zst** includes the pinned upstream sources and dependencies. GitHub's automatic source zip contains the project tree only. See [BUILD.md](BUILD.md), [licenses](LICENSES.md) and [third-party notices](THIRD-PARTY-NOTICES.txt). Developed with assistance from OpenAI Codex.
+[License map](LICENSES.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Additional notices](SUPPLEMENT.txt) · [Corresponding source](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [Build](BUILD.md) · [Checksums](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)

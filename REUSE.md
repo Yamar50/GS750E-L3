@@ -1,0 +1,10 @@
+# GS750E · Reused components and modifications
+
+See [the license map](LICENSES.md), [change inventory](changes.tsv) and [source build](BUILD.md). The changes described below accompany the v1.0.0-rc1 firmware. The documentation and inventory are maintained separately from the published firmware hashes.
+
+- OpenWrt `87b6393560` supplies the GS750E board definition, kernel integration and Realtek drivers. The two driver patches retain the Linux file terms. The original C sources are in the OpenWrt tree under `target/linux/realtek/files-6.18/drivers/net/`. Use the OpenWrt build rules and the supplied sources to rebuild the kernel and runtime.
+- OpenWrt ustp `1be05eb1` provides the RSTP implementation. Apply the three transformations in the order in `build.sh`. The init integration follows the OpenWrt ustp package. The MD5 attribution and terms are in [the notices](THIRD-PARTY-NOTICES.txt).
+- LuCI `edae9ed926d82eeda5f9c1d4e2ef757aa8d13b08` supplies the Web interface. The source paths for the relocated status modules start at `modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/`. The project relocates memory, storage and ports, changes icon handling and modifies the network overview. `luci/app_payload.py` applies the edits and changes version and cache tokens. `luci/app/` and `luci/rstp/` supply the switch-specific pages and RPC integration. Retain [Apache-2.0](Apache-2.0.txt), [LuCI NOTICE](LuCI-NOTICE.txt), individual headers and notices for the Bootstrap theme, QR encoder, loading indicator and RPC implementations.
+- For the system libraries, use the package recipes with the bundled dependency sources. The package name and its license label may describe a wrapper or toolchain. Refer to the individual library notices, including musl COPYRIGHT, the GCC runtime exception and the CA data terms. The [supplement](SUPPLEMENT.txt) covers additional upstream notices including host tools.
+
+The files in this project identify the supported model. The NETGEAR factory software and recovery image are separate downloads.

@@ -1,0 +1,79 @@
+Path	Basis	Terms	SHA256
+.gitattributes	project	MIT for original work only, preserve embedded upstream terms	fb25a78a6381f5646d71aacea4486f6aeeeb03c4d71740227011024be0d20a8f
+.gitignore	project	MIT for original work only, preserve embedded upstream terms	c226d0cf2f301f95c8754fd924c85efca5eb8c2b142b3b8d10f2aa9f6dd498e4
+BUILD.md	project	MIT for original work only, preserve embedded upstream terms	0b8cb6d4c45f6cf0de0b9cd512ff3b0bc2e2534b8740ccf184ec7416226f8976
+INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	295e989dcdae57631911243a22c58de0a3ec150895e59caec5f6e838bb922d66
+INSTALL.md	project	MIT for original work only, preserve embedded upstream terms	7b3332a1b8eb670dcd1ad9bfa7e45700cb35ab41899d88c21f20176e673377ec
+L3.ja.md	project	MIT for original work only, preserve embedded upstream terms	da0db87c090233aacebae44f2d7f82a5f67bd1399dfbb1da63068212fcc716cb
+L3.md	project	MIT for original work only, preserve embedded upstream terms	4a6335d2e6297715f94691f6cb42c2144c2b90eaae005f63601cd987e30926f7
+LICENSE	notices	See individual texts	5343efa7a5bea420220664cc07b6cc9648aaa1a592586ec93cf4dbba81cb9cf8
+LICENSES.md	project	MIT for original work only, preserve embedded upstream terms	f4746a68e89144cfbae8e33e2cb435ce4098ad9bc570f3393ec636cc3ce64374
+LICENSES/Apache-2.0.txt	notices	See individual texts	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+LICENSES/GPL-2.0.txt	notices	See individual texts	0d5bf346df9e635a29dcdddf832dc5b002ca6cdc1c5c9c6c567d2a61bb0c5c15
+LICENSES/LGPL-2.1.txt	notices	See individual texts	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+LICENSES/LuCI-NOTICE.txt	notices	See individual texts	0f815375cd41a2cd9f297bcd640eb174af287ba2f3ae0262382f4b0c3ee5c9f2
+LICENSES/MIT.txt	notices	See individual texts	11e99cd42f2a3c3ecdadf0613056eec06dfc196d6238b23f7dc0602b516f7e3f
+LICENSES/ca-copyright.txt	notices	See individual texts	1ae033c4679e4440848d2fcf6bc8e57d4da2644662775f401e2fede57862674c
+LUCI.ja.md	project	MIT for original work only, preserve embedded upstream terms	531c776657ce02c7e27372bbf53410ce694d8a7f50828b000b361da79485fd4f
+LUCI.md	project	MIT for original work only, preserve embedded upstream terms	c6d4eda8303af96a7fa267c44a955cba195436369a2afc964e7455c46eaeaf20
+OPERATE.md	project	MIT for original work only, preserve embedded upstream terms	d124556abc8cee260a9ab4fbb929a199b145358040b070a0b4820640d9f12ff5
+README.ja.md	project	MIT for original work only, preserve embedded upstream terms	b981a0999af8070e3b4aa083c8f0fad6e97079fb955805ba30d716462d2b491d
+README.md	project	MIT for original work only, preserve embedded upstream terms	4b125ef21da8cd005f2d6724bb733338fefb85fd71b6e71400cdea1b5c14674b
+REUSE.md	project	MIT for original work only, preserve embedded upstream terms	5b70e28e88518eed7df0731a1f5b979519f2c17d09834d19f2a570e3c88a5aac
+SUPPLEMENT.txt	notices	See individual texts	e1f3f666103476a209a25da8fc0235e6d143a916611add8c32a36fb1acc21457
+THIRD-PARTY-NOTICES.txt	notices	See individual texts	e90ff612183a3806d06f9fbc928029a6d375016f8cf2bb98a3614be0d5981fcd
+build.sh	declared	MIT	2f3b5be3cc5934995432baa9dac90743d76f71a4d00e4d89c28befff6d51a6c5
+changes.tsv	inventory	Metadata, underlying component terms apply	26422ed8c53fbcc7704ca30c1fdac085ecff2f7ed49f655ec216eb89b94447a6
+graphics.tsv	inventory	Metadata, underlying component terms apply	1a5959a01098452f697d5df32c8f7a6dfce6ab3ecd7fc2be4301d54b21bbdd23
+luci/app/usr/share/luci/menu.d/luci-app-gs750e-l3.json	view	See LuCI and project notices in REUSE.md	28e54db320b205bca4ac3c91b61aa704d13428e01ae4a2d29f2878449c6451d7
+luci/app/usr/share/luci/menu.d/luci-app-gs750e-ports.json	view	See LuCI and project notices in REUSE.md	9330d26dcf6fc4a50898dfe3d86bdb612d464b3c5a6862744533f74be2fc3e2f
+luci/app/usr/share/luci/menu.d/luci-app-gs750e-resources.json	view	See LuCI and project notices in REUSE.md	88af9e172abb2ac543f0bcc0c3ee7a4afe0a159b95c2ed4033bd82aff2abd43f
+luci/app/usr/share/rpcd/acl.d/luci-app-gs750e-l3.json	view	See LuCI and project notices in REUSE.md	6f98c1e4a6bb186f2a285fb05166f6195886d0a85cf1fb802cdf9281c40525f2
+luci/app/usr/share/rpcd/ucode/gs750e-l3	declared	MIT	ab99d74797ec08f09e684b64d2a6b51b5366bb5b7a03a6e5b871109ed907bd39
+luci/app/usr/share/ucode/gs750e/l3.uc	declared	MIT	19114a0c86e686839d5aa00000563bca8bd6867ba2284df3b8219db832104c77
+luci/app/www/luci-static/resources/tools/gs750e_overview.js	view	See LuCI and project notices in REUSE.md	dc13d706d9ad4a264bf8da4b0f163c81859539cf90f3947f4e8ad99b389d5e27
+luci/app/www/luci-static/resources/view/network/gs750e-l3.js	view	See LuCI and project notices in REUSE.md	8b4cdd109d1f2008d23c2582c2807df7719890b235b8ecad13d54f343ab91805
+luci/app/www/luci-static/resources/view/status/gs750e-ports.js	view	See LuCI and project notices in REUSE.md	9729ad7ab76a4b8a5d08faa488053ee16eee803dcc15d0559ce2406da61f3268
+luci/app/www/luci-static/resources/view/status/gs750e-resources.js	view	See LuCI and project notices in REUSE.md	661a67c6d8dd10dcced2978516c0b1181cc793f2042647034bee953ee9a6e2a4
+luci/app_payload.py	project	MIT for original work only, preserve embedded upstream terms	813fad0ed967e4b703f74305a64e1be0cfc3f14d13bec09163f6319656bcd89b
+luci/assemble.py	project	MIT for original work only, preserve embedded upstream terms	91bc5df2907c9b61f7b140672208ff3b7dd6fdfba2a3c7b61b6f0cf78c828a9e
+luci/build.sh	project	MIT for original work only, preserve embedded upstream terms	2c9c4a71538eb07cc3ed3d4788091d95992a6e09556b7bad6d88e549c284b171
+luci/bundle.py	declared	MIT	cd8718ae49dec07c6e3b210dcd35b9e679e656fe79852dda6d3d2491e548f21f
+luci/deps.sha256	inventory	Metadata, underlying component terms apply	c5cddcbada202551bde0c9731a41f34573998d9bc3a0f26be9c1d7c72bf68182
+luci/rstp/usr/share/luci/menu.d/luci-app-gs750e-portstp.json	view	See LuCI and project notices in REUSE.md	72a61671f3e0445c407e157248e012516aadfc8479aa16999b88468ae82c7b37
+luci/rstp/usr/share/luci/menu.d/luci-app-gs750e-rstp.json	view	See LuCI and project notices in REUSE.md	743f482481e604c57ff7a8c4c9951538b21efd37e63d841147aef478ff39136a
+luci/rstp/usr/share/rpcd/acl.d/luci-app-gs750e-portstp.json	view	See LuCI and project notices in REUSE.md	0198f73fe6efc3427745d316553b1d3de6d08860c015bb337fe6000ba074b6a2
+luci/rstp/usr/share/rpcd/ucode/gs750e-portstp	declared	MIT	566f2887e17c77292dcd6ef1c1fd715c1e4670d07a00a2a593ebb2a68e37498b
+luci/rstp/www/luci-static/resources/view/network/gs750e-bridges.js	view	See LuCI and project notices in REUSE.md	9c40af4901bfcddfde6a011070f04f74af6765c8c3ec8fba5417def8c9f8e7fb
+luci/rstp/www/luci-static/resources/view/network/gs750e-rstp-ports.js	view	See LuCI and project notices in REUSE.md	8fb13443fcd6d53767cbcdf7283cc8048073b4bc3a7945ef05d7fe76f2d10d58
+overlay/etc/config/ep1rstp	project	MIT for original work only, preserve embedded upstream terms	2c405c58ff959bf35dbd70d1ed7e6fe04903343188fbc5b96b8db12e0f7bc983
+overlay/etc/gs750e-asic-build	inventory	Metadata, underlying component terms apply	27ec969559cad7b6b2120a60327b68e206fc833147d3526eccfa1e256a5af735
+overlay/etc/gs750e-lacp-build	inventory	Metadata, underlying component terms apply	c0d1371dd1f9e320449c3dc436cdaa56e9e4247196fe8991ba536bdbb376f4af
+overlay/etc/gs750e-public	inventory	Metadata, underlying component terms apply	627c3715dbd8d4505f82d6d11a9c6a4ddf7a5107360578e30ce6bafc1c150d56
+overlay/etc/init.d/gs750e-luci	project	MIT for original work only, preserve embedded upstream terms	7f8523c79efd88f7c5e1ec266374b2f68d6729485d16d8080a0be2cd1797c4d1
+overlay/etc/init.d/ustpd	upstream	OpenWrt ustp GPL-2.0	4cedf2549312ec55e14b6a4339f8bfad65a3578896571515c5243b63289b3c96
+overlay/sbin/bridge-stp	upstream	OpenWrt ustp GPL-2.0	880a3f8920b198b43e83d309a942e875da1edb07cc6d7041f5ce90e75c632556
+overlay/sbin/gs750e-luci-external	project	MIT for original work only, preserve embedded upstream terms	f8afa756aba58982cbdf251d78b12d8121b6ee23707be51839e3ae59a0befede
+package/gs750e-onlinkd/Makefile	declared	GPL-2.0-only	b5f412c213b9cf400890e417a0b045967aaf167aec8c74d48871d56c3449a3f7
+package/gs750e-onlinkd/files/gs750e-onlinkd.init	declared	GPL-2.0-only	572b6555842848e4f32e7f380729c89223a0d2401d82c74c08c2a964f80f67dd
+package/gs750e-onlinkd/files/gs750e_onlink.config	component	GPL-2.0-only	dc387ecc17d519e2f31d0cc240a2ab26ccbb78ff00d75771ac67f801e48344c7
+package/gs750e-onlinkd/src/onlinkd.c	declared	GPL-2.0-only	76c5cdaf083ae8b25819ef7077a88b1458db64f7c7dc36195694bd9ddf6a6113
+packages.tsv	inventory	Metadata, underlying component terms apply	b9232432fe2e370f259eab71b16389437dbc93000ebec92319255eb872a5b400
+patches/rtl839x-lacp-physical-tx.patch	component	GPL-2.0-only	4d9174abbfbe50dd6261168446a58d144358047c4b078ae23aadb9087e78c944
+patches/rtl83xx-lag-mdb-success.patch	component	GPL-2.0-only	62d0617b9e6e45fa026089d402b562b2433e7d11e186fb3657d94e74af0ee0f9
+reference/downloads.sha256	inventory	Metadata, underlying component terms apply	88ffbd4acf7c1317f89f9a0022e1035375ca3e380a6a8da684def59ae4175ef0
+reference/kernel.config	inventory	Metadata, underlying component terms apply	23d49747c8eab6a4c9da29f04595cd405eb873c66160024cdee4bab3eee3f404
+reference/openwrt.config	inventory	Metadata, underlying component terms apply	2a50da2ad987af917e835aa49a780ea56062c8105f7bc3e5c3946f0fb4804f53
+reference/packages.manifest	inventory	Metadata, underlying component terms apply	398d0d7df5c736ec497f73ad33bb28240aa7088a42b76fbdd5e196efc5064bdd
+rootfs.tsv	inventory	Metadata, underlying component terms apply	a095ee9ba5458face70bedb0fe151926ca14f32f0d135562ce90fa387ad92e9a
+rstp/fast/fast-age.inc	declared	GPL-2.0-only	12754e4b56a1cd9cf0eccb5d27370e516e151e24ab215174629d59004c43cdab
+rstp/fast/patch.py	component	GPL-2.0, preserve upstream exceptions	80c745a73f605a5995ffa0de9d345f4a8f31e06362145132a4880919b95e5d71
+rstp/ports/patch.py	component	GPL-2.0, preserve upstream exceptions	8f035fb414fa33fec7ccd51bc93697604eb990aa7ade89e1abb211d405bc804b
+rstp/ports/policy.inc	declared	GPL-2.0-only	a62a049ad42d461c428b7c6e51e6696ddc8dc7f2c65d77143828e90b5329a31e
+rstp/status/patch.py	component	GPL-2.0, preserve upstream exceptions	75a29642f37c2d42cebc0b54c473815761e97b862ba1d343a4fb5d531b9d0f2d
+rstp/status/snapshot.inc	declared	GPL-2.0-only	38bb5a617ab05548f4fdd134550b0b1af46c31fe4e851f9f254ed3663f59d63f
+symlinks.tsv	inventory	Metadata, underlying component terms apply	5112ac8db554865515bf203350cf870d3cffd33800cdb6744909eb3361770adc
+tools/image.py	declared	MIT	0f7769014306b1d53e23e8c9f571f0bb115f2e0c7f0dc9e808ce16d02b6a4646
+tools/stage.py	declared	MIT	feb05fb79fec9e5ace4b01abdce7452f1dce95d07ba60b47599ffed714f2eb94
+tools/verify.py	declared	MIT	b21194fd2a97f59db02e2cb06eda0c6e28db77497e285f94c17a43597e98e1f4
+upstream.sha256	inventory	Metadata, underlying component terms apply	15ccf76395906f38f82722df1d750f3b23f8f01b3f357583ef6022915daff53f

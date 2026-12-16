@@ -1,12 +1,39 @@
-**[編集用ソース一式 / Editable source](openwrt-gs750e-project.tar.gz)** · [GitHub Releases](https://github.com/Yamar50/openwrt-gs750e/releases)
+# GS750EをL3スイッチにする
 
-# NETGEAR GS750E 向け OpenWrt
-
-[English](README.md) · **日本語** · [v1.0.0-rc1 をダウンロード](https://github.com/Yamar50/openwrt-gs750e/releases/tag/v1.0.0-rc1) · [ビルド方法](BUILD.md)
+[English](README.md) · **日本語** · [編集用ソース](openwrt-gs750e-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/openwrt-gs750e/releases/tag/v1.0.0-rc1) · [導入から純正復帰まで](INSTALL.ja.md)
 
 GS750EのスイッチASIC（RTL8393M）を使って、信頼するVLAN間でIPv4とIPv6を転送する非公式版です。OpenWrt `r38580-87b6393560` と Linux `6.18.64` を使用します。
 
-**実機試験前のリリース候補です。** 開発中に各機能をGS750Eで確認しました。今回配布するイメージはオフライン検査まで完了しています。予備機と隔離した管理用回線を用意し、復旧方法を確認してから試してください。NETGEARおよびOpenWrtプロジェクトによる公式配布物ではありません。無保証です。
+## LuCIの置き場所と配信元の指定方法
+
+**LuCIを使う場合は、[gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** GS750EのフラッシュROMにはLuCI本体が収まらないため、起動時に指定のURLから取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
+
+配信元は、GS750Eから直接ファイルを取得できるLAN内のNASやPC、またはインターネット上のHTTPSサーバーです。導入後にSSHでrootパスワードを設定し、次のURLを実際のファイルのURLに置き換えて、GS750Eで実行します。
+
+```sh
+printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' > /etc/gs750e-luci.url
+/sbin/gs750e-luci-external probe &&
+    /etc/init.d/gs750e-luci enable &&
+    /etc/init.d/gs750e-luci start
+```
+
+[配信元の要件・配置例・ブラウザーでの開き方](LUCI.ja.md) · [ASIC L3ルーティングの設定と確認](L3.ja.md)
+
+## 純正からインストールする
+
+**純正 → 公式OpenWrt → このGitHub版** の順に進めます。各段階で設定が初期化されます。先に設定をPCに保存し、管理PCと2番ポートの直結1本だけにしてください。
+
+| 手順 | 使用する画面とファイル |
+|---|---|
+| 1 | 純正Webで [NETGEAR 1.0.1.8](https://kb.netgear.com/000063004/GS750E-Firmware-version-1-0-1-8) に揃えます。すでに同じ版なら省略します。 |
+| 2 | 純正Webから [OpenWrt.orgの24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix) を入れます。 |
+| 3 | 公式OpenWrtのLuCIから [この版のsysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) を適用します。**Keep settings は外します。** |
+| 4 | SSHで `passwd` を実行し、版数、端末間通信、管理画面、再起動後の動作を確認します。 |
+| 5 | 純正に戻す場合は、手順1の純正ファイルを使用します。 |
+
+**作業前に[画面操作・照合値・動作確認・純正復帰の手順書](INSTALL.ja.md)をお読みください。** 純正Webに `sysupgrade.bin` は投入できません。更新中は電源を切らないでください。
+
+## 主な機能
 
 | 機能 | 動作 |
 | --- | --- |
@@ -14,41 +41,11 @@ GS750EのスイッチASIC（RTL8393M）を使って、信頼するVLAN間でIPv4
 | LACP | 制御フレームを指定の物理ポートから送信する修正と、LAG内のマルチキャスト登録重複を処理する修正を含みます。 |
 | RSTP | ブリッジ、ポート、LAGごとの状態確認と設定、経路変更時の学習表更新に対応します。冗長線は設定確認後に接続してください。 |
 | LuCI | 追加ファイルをRAMで動かします。ASIC経路表、転送カウンター、RSTP、ポート状態、メモリーとストレージを確認できます。 |
-| ログ | OpenWrtの通常のログ機能を使えます。ポート統計の定期送信機能は含めていません。外部送信先も未設定です。 |
 
-銅線ポート1〜48を使用してください。SFPの49・50番は検証対象外です。ASICを通る通信にはCPUのファイアウォール規則が適用されない場合があります。相互通信を許可できるVLANだけを対象にしてください。NATやファイアウォールの高速化は対象外です。
+銅線ポート1〜48を使用してください。SFPの49・50番は対象外です。ASICで転送される通信にはCPUのファイアウォール規則が適用されない場合があります。相互通信を許可するVLANだけを[ASICルーティングの対象](L3.ja.md)にしてください。NATやファイアウォールの高速化は対象外です。
 
-## 導入手順
+## クレジットとライセンス
 
-**配布する `sysupgrade.bin` はOpenWrt専用です。純正の更新画面には入れないでください。** 作業前に設定を別の機器にバックアップし、復旧用イメージを確保します。管理PCとの直結ケーブル1本だけにして、PCには `192.168.1.1` と同じサブネットの別の固定IPを設定します。初期アドレスへの別経路がないことを確認してください。
+Yamar50がOpenAI Codexの支援を受けて開発した非公式版です。無保証で提供します。独自の文書とMIT表記のコードには[MITライセンス](MIT.txt)、Linuxドライバー修正と経路管理プログラムには[GPL-2.0](GPL-2.0.txt)を適用します。LuCIなどの第三者コードは個別のライセンスと権利表示に従います。
 
-1. 純正からは[上流のGS750E導入手順](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html)に従います。開発時は純正1.0.1.8から[公式OpenWrt 24.10.0のfactory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)を一時的に導入しました。[公式のSHA-256一覧](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums)と照合してください。すでに互換性のあるOpenWrtが動作していれば次へ進みます。
-2. [リリース](https://github.com/Yamar50/openwrt-gs750e/releases/tag/v1.0.0-rc1)から本体と `SHA256SUMS` を取得します。管理PCで以下を実行します。macOSの場合は `sha256sum -c` の箇所を `shasum -a 256 -c` に置き換えます。
-
-```sh
-grep '  openwrt-gs750e-1.0.0-rc1-sysupgrade.bin$' SHA256SUMS | sha256sum -c - &&
-scp -O openwrt-gs750e-1.0.0-rc1-sysupgrade.bin root@192.168.1.1:/tmp/gs750e.bin
-ssh root@192.168.1.1
-```
-
-3. スイッチで以下を実行します。機種が `netgear,gs750e` であり、転送後のSHA-256が配布値と一致し、形式検査に通ることを確認してください。エラー時に強制更新しないでください。
-
-```sh
-cat /tmp/sysinfo/board_name
-sha256sum /tmp/gs750e.bin
-sysupgrade -T /tmp/gs750e.bin
-```
-
-4. 以下を実行すると**認証情報を含む設定が初期化されます**。再起動が完了するまで電源を切らないでください。
-
-```sh
-[ "$(cat /tmp/sysinfo/board_name)" = netgear,gs750e ] && sysupgrade -T /tmp/gs750e.bin && sysupgrade -n /tmp/gs750e.bin
-```
-
-再接続時に新しいSSHホスト鍵を確認し、他のケーブルをつなぐ前に `passwd` で固有のrootパスワードを設定してください。`cat /etc/gs750e-public` が `1.0.0-rc1` と表示されればこの版です。設定は必要な項目だけ復元します。[LuCIとASICルーティングの使い方](OPERATE.md)へ進んでください。
-
-OpenWrtが起動する場合は、GS750E対応の既知のOpenWrt用sysupgradeイメージを検査して戻せます。純正イメージやfactoryファイルをsysupgradeに渡さないでください。起動しないときは上流の機種別復旧手順を確認してください。
-
-## ソースとライセンス
-
-リリースの **source.tar.zst** に上流ソースと依存ソースを同梱します。GitHubが自動生成するZIPにはこれらのアーカイブが含まれません。[ビルド方法](BUILD.md)、[ライセンス](LICENSES.md)、[第三者の権利表示](THIRD-PARTY-NOTICES.txt)を参照してください。開発にはOpenAI Codexを使用しました。
+[ライセンス一覧](LICENSES.md) · [第三者の権利表示](THIRD-PARTY-NOTICES.txt) · [追加の権利表示](SUPPLEMENT.txt) · [対応ソース一式](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [ビルド手順](BUILD.md) · [チェックサム](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)

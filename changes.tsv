@@ -1,0 +1,11 @@
+Date	Component	Change	Implementation
+2026-12-16	rtl838x_eth.c	Send LACP frames through selected physical members	patches/rtl839x-lacp-physical-tx.patch
+2026-12-16	otto_dsa.c	Handle non-primary LAG member MDB duplicates	patches/rtl83xx-lag-mdb-success.patch
+2026-12-16	ustpd	Status, port policy and aging changes	rstp/
+2026-12-16	ustpd.init	Start and integrate the bridge daemon	overlay/etc/init.d/ustpd
+2026-12-16	OpenWrt files	Select public defaults, clean examples and package lists	tools/stage.py
+2026-12-16	LuCI status modules	Move memory, storage and port views, update network badges and cache tokens	luci/app_payload.py
+2026-12-16	LuCI	Stage runtime and UI files, prepare default theme	luci/assemble.py
+2026-12-16	LuCI	Add RSTP panels and create RAM bundle	luci/bundle.py
+2026-12-16	Route management	Install host route service	package/gs750e-onlinkd/
+2026-12-16	LuCI loader	Load digest-pinned bundle into RAM	overlay/sbin/gs750e-luci-external
