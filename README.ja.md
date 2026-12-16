@@ -6,14 +6,14 @@ GS750E-L3は、NETGEAR GS750E用の非公式ファームウェアです。スイ
 
 ## LuCIの置き場所と配信元の指定方法
 
-**GS750E-L3でLuCIを使う場合は、[gs750e-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
+**GS750E-L3でLuCIを使う場合は、[GS750E-L3-1.0.0-rc1-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
 
 導入途中で使う公式OpenWrt 24.10.0にはLuCIが含まれているため、この準備は不要です。
 
 配信元は、GS750Eから直接ファイルを取得できるLAN内のNASやPC、またはインターネット上のHTTPSサーバーです。導入後にSSHでrootパスワードを設定し、次のURLを実際のファイルのURLに置き換えて、GS750Eで実行します。
 
 ```sh
-printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' > /etc/gs750e-luci.url
+printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
 /sbin/gs750e-luci-external probe &&
     /etc/init.d/gs750e-luci enable &&
     /etc/init.d/gs750e-luci start
@@ -29,7 +29,7 @@ printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' >
 |---|---|
 | 1 | 管理画面から純正ファームウェア1.0.1.8に更新します。すでに同じ版なら省略します。<br>※NETGEARの公式Webサイト等から入手してください。 |
 | 2 | 純正ファームウェアの管理画面から [OpenWrt.orgの24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix) を入れます。<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) |
-| 3 | 公式OpenWrtのLuCIから [GS750E-L3の sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) を適用します。**Keep settings は外します。** |
+| 3 | 公式OpenWrtのLuCIから [GS750E-L3-1.0.0-rc1-sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-sysupgrade.bin) を適用します。**Keep settings は外します。** |
 | 4 | SSHで `passwd` を実行し、版数、端末間通信、管理画面、再起動後の動作を確認します。 |
 | 5 | 純正ファームウェアに戻す場合は、段階1のファイルを使用します。 |
 

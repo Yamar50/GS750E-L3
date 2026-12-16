@@ -19,10 +19,10 @@ tar --zstd -xf openwrt-gs750e-1.0.0-rc1-source.tar.zst
 cd openwrt-gs750e-1.0.0-rc1
 sha256sum --quiet -c SHA256SUMS
 JOBS=3 bash build.sh "$PWD/work"
-python3 tools/verify.py work/dist/*.bin work/dist/gs750e-luci.tar.gz
+python3 tools/verify.py work/dist/*-sysupgrade.bin work/dist/*.tar.gz
 ```
 
-The output pair is in `work/dist/`. Keep each image with its own bundle, since the image pins the bundle digest. Never publish your working directory or signing keys. To verify the downloaded release instead, point `tools/verify.py` at its two downloaded artifacts.
+The output pair is in `work/dist/`. The original RC1 source archive uses earlier output names. The current build script and release downloads use `GS750E-L3-1.0.0-rc1-sysupgrade.bin` and `GS750E-L3-1.0.0-rc1-luci.tar.gz`. Keep each image with its own bundle, since the image pins the bundle digest. Never publish your working directory or signing keys. To verify the downloaded release instead, point `tools/verify.py` at its two downloaded artifacts.
 
 ## Provenance and limits
 

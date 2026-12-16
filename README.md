@@ -6,14 +6,14 @@ GS750E-L3 is unofficial firmware for the NETGEAR GS750E. It adds hardware-assist
 
 ## Where to host LuCI and how to set its URL
 
-**To use LuCI with GS750E-L3, place [gs750e-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) on an external web server without unpacking it.** To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
+**To use LuCI with GS750E-L3, place [GS750E-L3-1.0.0-rc1-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz) on an external web server without unpacking it.** To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
 
 The official OpenWrt 24.10.0 image used during installation includes LuCI and needs no external web server.
 
 Use a NAS or PC on the LAN, or an HTTPS server on the Internet that the GS750E can reach directly. After installation, set the root password over SSH. Substitute the direct download URL below and run these commands on the switch.
 
 ```sh
-printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' > /etc/gs750e-luci.url
+printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
 /sbin/gs750e-luci-external probe &&
     /etc/init.d/gs750e-luci enable &&
     /etc/init.d/gs750e-luci start
@@ -29,7 +29,7 @@ printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' >
 |---|---|
 | 1 | In the vendor UI, switch to NETGEAR firmware 1.0.1.8 if needed.<br>Obtain the stock firmware from the official NETGEAR website or another trusted source. |
 | 2 | In that same UI, install the [official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix).<br>[OpenWrt download page and SHA-256 checksums](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) |
-| 3 | In official OpenWrt LuCI, install [GS750E-L3 sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin). Clear **Keep settings**. |
+| 3 | In official OpenWrt LuCI, install [GS750E-L3-1.0.0-rc1-sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-sysupgrade.bin). Clear **Keep settings**. |
 | 4 | Connect over SSH, run `passwd` and check version, L2 traffic, management and recovery after reboot. |
 | 5 | To return to stock, use the NETGEAR image from step 1 and the return procedure below. |
 
