@@ -1,6 +1,6 @@
-# Build and validation
+# Building and validating GS750E-L3
 
-Use the [complete source archive](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) from Releases. The Git tree omits the large archives under `upstream/`. The release contains both the editable project and all nine pinned input archives. Check its outer SHA-256 first.
+Use the [complete source archive](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) from Releases. The Git tree omits the large archives under `upstream/`. The release contains both the editable project and all nine pinned input archives. Check its outer SHA-256 first.
 
 Use Ubuntu 24.04 or a comparable case-sensitive Linux system with a fresh unprivileged build account. Allow at least 32 GiB of free space. Use absolute paths without spaces. No vendor image, switch backup or pre-existing key is needed. Install build prerequisites as administrator.
 

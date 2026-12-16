@@ -2,17 +2,17 @@
 
 [日本語](INSTALL.ja.md) · [Overview](README.md) · [LuCI](LUCI.md) · [ASIC L3](L3.md) · [Licenses](LICENSES.md)
 
-Install official OpenWrt through the stock firmware’s web interface, then upgrade OpenWrt to this project’s build. Follow step 5 only if you want to restore the stock firmware.
+Install official OpenWrt through the stock firmware’s web interface, then upgrade OpenWrt to GS750E-L3. Follow step 5 only if you want to restore the stock firmware.
 
 | Step | Where | File to use | After reboot |
 |---|---|---|---|
 | 1. Set the GS750E to stock firmware 1.0.1.8 | Stock firmware web interface | `GS750E_V1.0.1.8.bix` inside the vendor ZIP<br>Obtain the stock firmware from the official NETGEAR website or another trusted source. | Is the GS750E running stock firmware 1.0.1.8? |
 | 2. Install official OpenWrt 24.10.0 | Stock firmware web interface | [Official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt download page and SHA-256 checksums](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | Does the bundled LuCI overview show OpenWrt 24.10.0? |
-| 3. Upgrade to this project’s GitHub release | LuCI included with OpenWrt in step 2 | [GitHub sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | Does `cat /rom/etc/gs750e-public` over SSH show `1.0.0-rc1`? |
+| 3. Upgrade from official OpenWrt to GS750E-L3 | LuCI included with OpenWrt in step 2 | [GS750E-L3 sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | Does `cat /rom/etc/gs750e-public` over SSH show `1.0.0-rc1`? |
 | 4. Verify that you can manage the switch and that it operates normally. | SSH<br>Web interface (only if LuCI is running) | None required | Are settings preserved, and do SSH and forwarding between hosts still work? |
-| 5. Restore stock firmware 1.0.1.8 (optional) | SSH on this release | `GS750E_V1.0.1.8.bix` from step 1 | Is stock firmware 1.0.1.8 running again, and does Layer 2 forwarding work between hosts? |
+| 5. Restore stock firmware 1.0.1.8 (optional) | SSH on GS750E-L3 | `GS750E_V1.0.1.8.bix` from step 1 | Is stock firmware 1.0.1.8 running again, and does Layer 2 forwarding work between hosts? |
 
-**Official OpenWrt in step 2 includes LuCI.** Use it for the upgrade in step 3 without setting up an external web server. The GitHub firmware does not include LuCI, so connect over SSH after upgrading. For web management, [load the separate LuCI bundle into RAM](LUCI.md).
+**Official OpenWrt in step 2 includes LuCI.** Use it for the upgrade in step 3 without setting up an external web server. GS750E-L3 does not include LuCI, so connect over SSH after upgrading. For web management, [load the separate LuCI bundle into RAM](LUCI.md).
 
 ## Before you start
 
@@ -34,7 +34,7 @@ c385266b34030527f84c4cdcf6acdbc51cad16fd1e3136cba8552fd076602297  openwrt-24.10.
 386c6b54c8227279dc0b8a47f0d096865e76fcdcb536b41ee98d412076ee12fc  openwrt-gs750e-1.0.0-rc1-sysupgrade.bin
 ```
 
-[OpenWrt SHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [Release SHA-256](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)
+[OpenWrt SHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [GS750E-L3 SHA-256](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/SHA256SUMS)
 
 ## 1. Start from NETGEAR 1.0.1.8
 
@@ -42,9 +42,9 @@ Skip this step if already on 1.0.1.8. The [upstream device notes](https://lists.
 
 ## 2. Install official OpenWrt
 
-Use **Firmware Upgrade** again, this time selecting `openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix`. Never upload the GitHub sysupgrade image here. After the reboot, set the PC to `192.168.1.2/24` with no gateway. Open [LuCI](http://192.168.1.1/). Verify **NETGEAR GS750E** and **OpenWrt 24.10.0** under **Status → Overview**. Keep the older intermediate firmware isolated.
+Use **Firmware Upgrade** again, this time selecting `openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix`. Never upload the GS750E-L3 sysupgrade image here. After the reboot, set the PC to `192.168.1.2/24` with no gateway. Open [LuCI](http://192.168.1.1/). Verify **NETGEAR GS750E** and **OpenWrt 24.10.0** under **Status → Overview**. Keep the older intermediate firmware isolated.
 
-## 3. Install the GitHub release
+## 3. Upgrade from official OpenWrt to GS750E-L3
 
 Use **System → Backup / Flash Firmware → Flash new firmware image → Flash image…** in LuCI. Select `openwrt-gs750e-1.0.0-rc1-sysupgrade.bin`. Compare the displayed SHA-256, uncheck **Keep settings and retain the current configuration**, then click **Continue**. Stop on any error or request to force this upgrade.
 

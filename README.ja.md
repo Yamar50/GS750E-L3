@@ -1,12 +1,12 @@
-# GS750EをL3スイッチにする
+# GS750E-L3 — OpenWrtでNETGEAR GS750EをL3スイッチにする
 
-[English](README.md) · **日本語** · [編集用ソース](openwrt-gs750e-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/openwrt-gs750e/releases/tag/v1.0.0-rc1) · [導入から純正ファームウェアへの復帰まで](INSTALL.ja.md)
+[English](README.md) · **日本語** · [編集用ソース](openwrt-gs750e-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/GS750E-L3/releases/tag/v1.0.0-rc1) · [導入から純正ファームウェアへの復帰まで](INSTALL.ja.md)
 
-GS750EのスイッチASIC（RTL8393M）を使って、信頼するVLAN間でIPv4とIPv6を転送する非公式版です。OpenWrt `r38580-87b6393560` と Linux `6.18.64` を使用します。
+GS750E-L3は、NETGEAR GS750E用の非公式ファームウェアです。スイッチのASIC（RTL8393M）を使って、信頼するVLAN間でIPv4とIPv6を転送します。OpenWrt `r38580-87b6393560` と Linux `6.18.64` を使用します。
 
 ## LuCIの置き場所と配信元の指定方法
 
-**GitHub版でLuCIを使う場合は、[gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** GitHub版ではフラッシュROMの空き容量が限られるため、起動時に指定のURLから取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
+**GS750E-L3でLuCIを使う場合は、[gs750e-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
 
 導入途中で使う公式OpenWrt 24.10.0にはLuCIが含まれているため、この準備は不要です。
 
@@ -21,15 +21,15 @@ printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' >
 
 [配信元の要件・配置例・ブラウザーでの開き方](LUCI.ja.md) · [ASIC L3ルーティングの設定と確認](L3.ja.md)
 
-## 純正ファームウェアからOpenWrtをインストールする
+## 純正ファームウェアからGS750E-L3を導入する
 
-**純正ファームウェア → 公式OpenWrt → このGitHub版** の順に進めます。各段階で設定が初期化されます。先に設定をPCに保存し、管理PCと2番ポートの直結1本だけにしてください。
+**純正ファームウェア → 公式OpenWrt → GS750E-L3** の順に進めます。各段階で設定が初期化されます。先に設定をPCに保存し、管理PCと2番ポートの直結1本だけにしてください。
 
 | 段階 | 使用する画面とファイル |
 |---|---|
 | 1 | 管理画面から純正ファームウェア1.0.1.8に更新します。すでに同じ版なら省略します。<br>※NETGEARの公式Webサイト等から入手してください。 |
 | 2 | 純正ファームウェアの管理画面から [OpenWrt.orgの24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix) を入れます。<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) |
-| 3 | 公式OpenWrtのLuCIから [この版のsysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) を適用します。**Keep settings は外します。** |
+| 3 | 公式OpenWrtのLuCIから [GS750E-L3の sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) を適用します。**Keep settings は外します。** |
 | 4 | SSHで `passwd` を実行し、版数、端末間通信、管理画面、再起動後の動作を確認します。 |
 | 5 | 純正ファームウェアに戻す場合は、段階1のファイルを使用します。 |
 
@@ -50,4 +50,4 @@ printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' >
 
 Yamar50がOpenAI Codexの支援を受けて開発した非公式版です。無保証で提供します。独自の文書とMIT表記のコードには[MITライセンス](MIT.txt)、Linuxドライバー修正と経路管理プログラムには[GPL-2.0](GPL-2.0.txt)を適用します。LuCIなどの第三者コードは個別のライセンスと権利表示に従います。
 
-[ライセンス一覧](LICENSES.md) · [第三者の権利表示](THIRD-PARTY-NOTICES.txt) · [追加の権利表示](SUPPLEMENT.txt) · [対応ソース一式](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [ビルド手順](BUILD.md) · [チェックサム](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)
+[ライセンス一覧](LICENSES.md) · [第三者の権利表示](THIRD-PARTY-NOTICES.txt) · [追加の権利表示](SUPPLEMENT.txt) · [対応ソース一式](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [ビルド手順](BUILD.md) · [チェックサム](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/SHA256SUMS)

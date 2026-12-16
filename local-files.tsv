@@ -1,25 +1,25 @@
 Path	Basis	Terms	SHA256
 .gitattributes	project	MIT for original work only, preserve embedded upstream terms	fb25a78a6381f5646d71aacea4486f6aeeeb03c4d71740227011024be0d20a8f
 .gitignore	project	MIT for original work only, preserve embedded upstream terms	c226d0cf2f301f95c8754fd924c85efca5eb8c2b142b3b8d10f2aa9f6dd498e4
-BUILD.md	project	MIT for original work only, preserve embedded upstream terms	0b8cb6d4c45f6cf0de0b9cd512ff3b0bc2e2534b8740ccf184ec7416226f8976
-INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	a426a2c7301dab9b025792a5f674ab490e7d6d306b804b1167827e86c2f8f3ae
-INSTALL.md	project	MIT for original work only, preserve embedded upstream terms	9f7ad0f83560fe5df4b553474d8d24918cdf9a224f6d6effb91985a2a98e7742
-L3.ja.md	project	MIT for original work only, preserve embedded upstream terms	da0db87c090233aacebae44f2d7f82a5f67bd1399dfbb1da63068212fcc716cb
-L3.md	project	MIT for original work only, preserve embedded upstream terms	4a6335d2e6297715f94691f6cb42c2144c2b90eaae005f63601cd987e30926f7
-LICENSE	notices	See individual texts	5343efa7a5bea420220664cc07b6cc9648aaa1a592586ec93cf4dbba81cb9cf8
-LICENSES.md	project	MIT for original work only, preserve embedded upstream terms	f4746a68e89144cfbae8e33e2cb435ce4098ad9bc570f3393ec636cc3ce64374
+BUILD.md	project	MIT for original work only, preserve embedded upstream terms	e843a124efe285cb9d3c5a318d959530b72e2956984e269fd501ceb14229d67d
+INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	ab44ef4de26382f0e54382ab2b05c23033593ae7616e7c4fa20a3fb2f24db92f
+INSTALL.md	project	MIT for original work only, preserve embedded upstream terms	c528dd132c1920eae56d52082a13bb04a8b413ab724067c6affbc536c4f7cd03
+L3.ja.md	project	MIT for original work only, preserve embedded upstream terms	95e2a0c7084c0f62dc86da3a429e78ef14e9568aca99e4425a605446f653e524
+L3.md	project	MIT for original work only, preserve embedded upstream terms	e7cc24cb5a5a6ef670f775a9ddc567faf3b398efce52c90915b871c0bb0c56d8
+LICENSE	notices	See individual texts	257373b942a69255b8f21f1ae92a880b0b69349eb9594e74227a0d5952c2d533
+LICENSES.md	project	MIT for original work only, preserve embedded upstream terms	324760f5af9cd3bf22261a5279be56f7f154b0c32ec58efcafa6b159ef12e093
 LICENSES/Apache-2.0.txt	notices	See individual texts	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 LICENSES/GPL-2.0.txt	notices	See individual texts	0d5bf346df9e635a29dcdddf832dc5b002ca6cdc1c5c9c6c567d2a61bb0c5c15
 LICENSES/LGPL-2.1.txt	notices	See individual texts	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
 LICENSES/LuCI-NOTICE.txt	notices	See individual texts	0f815375cd41a2cd9f297bcd640eb174af287ba2f3ae0262382f4b0c3ee5c9f2
 LICENSES/MIT.txt	notices	See individual texts	11e99cd42f2a3c3ecdadf0613056eec06dfc196d6238b23f7dc0602b516f7e3f
 LICENSES/ca-copyright.txt	notices	See individual texts	1ae033c4679e4440848d2fcf6bc8e57d4da2644662775f401e2fede57862674c
-LUCI.ja.md	project	MIT for original work only, preserve embedded upstream terms	c4d2ea33723e5ec98a53fff2850134cc66ac0915259623f741fd3441f38691a6
-LUCI.md	project	MIT for original work only, preserve embedded upstream terms	04b3db57aaf71342d525aa6370f7c73d031914a0c0f988de0abfd77aa54ee872
-OPERATE.md	project	MIT for original work only, preserve embedded upstream terms	d124556abc8cee260a9ab4fbb929a199b145358040b070a0b4820640d9f12ff5
-README.ja.md	project	MIT for original work only, preserve embedded upstream terms	3be0fc0fa2358c80b4503bdd930db299f1dbd4fa8a4de054a9380f57c381b2f7
-README.md	project	MIT for original work only, preserve embedded upstream terms	3e2be1a515a6ad62bca49371accd2c13c58b70dd9c0296b1fc77b3d10751fadc
-REUSE.md	project	MIT for original work only, preserve embedded upstream terms	5b70e28e88518eed7df0731a1f5b979519f2c17d09834d19f2a570e3c88a5aac
+LUCI.ja.md	project	MIT for original work only, preserve embedded upstream terms	d4073cf54a0b1ceda583f8fbb32c519e5db46f80919a6736a31760cb2776f921
+LUCI.md	project	MIT for original work only, preserve embedded upstream terms	685a8a9fb6cf17e8e2baa98aac2c52b7817dffe35af07d10f9f07fc8ebf1c6f4
+OPERATE.md	project	MIT for original work only, preserve embedded upstream terms	71d27981dfb40e0cbb08b0d03b771dfa8430d0aa585fc76331c8d7ed6582ff0e
+README.ja.md	project	MIT for original work only, preserve embedded upstream terms	ec51c3d9b4772f06765173bf93ba0d9751411e4052ce6d5f73ab3d72db64b3e2
+README.md	project	MIT for original work only, preserve embedded upstream terms	bd14e8b91b231c55b53ec62e7a2d76a782e4dfaac982f64ade4826b55181c50e
+REUSE.md	project	MIT for original work only, preserve embedded upstream terms	be54fbc0f34610d8b59820b5c533eaf8e8f3ce2df38f279ccdf899fd979148c7
 SUPPLEMENT.txt	notices	See individual texts	e1f3f666103476a209a25da8fc0235e6d143a916611add8c32a36fb1acc21457
 THIRD-PARTY-NOTICES.txt	notices	See individual texts	e90ff612183a3806d06f9fbc928029a6d375016f8cf2bb98a3614be0d5981fcd
 build.sh	declared	MIT	2f3b5be3cc5934995432baa9dac90743d76f71a4d00e4d89c28befff6d51a6c5

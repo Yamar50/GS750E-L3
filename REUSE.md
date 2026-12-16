@@ -1,4 +1,4 @@
-# GS750E · Reused components and modifications
+# GS750E-L3 · Reused components and modifications
 
 See [the license map](LICENSES.md), [change inventory](changes.tsv) and [source build](BUILD.md). The changes described below accompany the v1.0.0-rc1 firmware. The documentation and inventory are maintained separately from the published firmware hashes.
 

@@ -1,8 +1,8 @@
-# Hosting and starting LuCI
+# Hosting and starting LuCI for GS750E-L3
 
 [日本語](LUCI.ja.md) · [Install](INSTALL.md) · [ASIC L3](L3.md)
 
-**To use LuCI with the GitHub firmware, place [gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) on an external web server without unpacking it.** To conserve flash space, the GitHub firmware downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
+**To use LuCI with GS750E-L3, place [gs750e-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) on an external web server without unpacking it.** To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
 
 The official OpenWrt 24.10.0 image used during installation includes LuCI and needs no external web server.
 
@@ -24,7 +24,7 @@ The server only serves a static file. Once loaded, the GUI runs locally until Lu
 
 ## Server requirements
 
-- Publish the [matching gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) unchanged (582,888 bytes). Do not unpack, recompress or transform it. Never publish private keys or backups. The image pins its expected SHA-256.
+- Publish the [matching gs750e-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) unchanged (582,888 bytes). Do not unpack, recompress or transform it. Never publish private keys or backups. The image pins its expected SHA-256.
 - Use an HTTP or HTTPS server and a stable direct URL that works without interactive authentication, cookies or an expiring link. Prefer HTTPS for Internet hosts. A NAS needs web serving enabled. A file share alone is insufficient.
 - The switch management network needs a route, access to the server port and DNS for names. HTTPS needs a valid hostname, trusted certificate chain and correct time at boot. Testing the URL on the PC alone is insufficient.
 - Have the file reachable at startup. The loader allows about 45 seconds from the start of fetching. Each attempt is limited to 15 seconds with up to 5 seconds between network retries. A digest mismatch stops the loader immediately.

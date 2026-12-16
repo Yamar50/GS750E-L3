@@ -1,10 +1,10 @@
-# GS750E 1.0.0-rc1 · ライセンスと対応ソース / Licenses and sources
+# GS750E-L3 1.0.0-rc1 · ライセンスと対応ソース / Licenses and sources
 
 Yamar50がOpenAI Codexの支援を受けて開発した非公式版です。独自の文書、パッケージ作成用の独自部分、MITと明記したコードには[MIT](MIT.txt)を適用します。GPLなどの指定がある部分と第三者の著作物には、それぞれのライセンスが適用されます。ファームウェア全体を単一のライセンスで配布するものではありません。
 
 This unofficial collection includes separately licensed components. Retain the original copyright, attribution and permission notices. Read each file's headers and applicable upstream terms. The MIT grant covers the original documentation, original packaging and MIT-marked contributions only.
 
-[対応ソース / Corresponding source](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [ビルド方法 / Build](BUILD.md) · [権利表示 / Notices](THIRD-PARTY-NOTICES.txt) · [補足 / Supplement](SUPPLEMENT.txt)
+[対応ソース / Corresponding source](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [ビルド方法 / Build](BUILD.md) · [権利表示 / Notices](THIRD-PARTY-NOTICES.txt) · [補足 / Supplement](SUPPLEMENT.txt)
 
 | 対象 / Component | 条件と変更箇所 / Terms and changes |
 |---|---|

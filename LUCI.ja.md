@@ -1,8 +1,8 @@
-# LuCIの配信元と起動方法
+# GS750E-L3でLuCIを使うための配信元の指定と起動方法
 
 [English](LUCI.md) · [導入手順](INSTALL.ja.md) · [ASIC L3](L3.ja.md)
 
-**GitHub版でLuCIを使う場合は、[gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** GitHub版ではフラッシュROMの空き容量が限られるため、起動時に指定のURLから取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
+**GS750E-L3でLuCIを使う場合は、[gs750e-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** フラッシュROMの空き容量が限られるため、起動時に指定のURLからLuCIを取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
 
 導入途中で使う公式OpenWrt 24.10.0にはLuCIが含まれているため、この準備は不要です。
 
@@ -27,7 +27,7 @@ gs750e-luci.tar.gz  ── 起動時に取得 ──▶  SHA-256照合 → RAM�
 | 項目 | 必要な条件 |
 |---|---|
 | 配信機能 | 静的ファイルをHTTPまたはHTTPSで配信できること。NASはWebサーバー機能を有効にします。SMB共有だけでは取得できません。外部公開にはHTTPSを使います。 |
-| 置くファイル | [この版の gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) 1個です。582,888バイトのまま、展開・再圧縮せずに置きます。スイッチに登録されたSHA-256と一致する必要があります。 |
+| 置くファイル | [GS750E-L3 1.0.0-rc1用の gs750e-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) 1個です。582,888バイトのまま、展開・再圧縮せずに置きます。スイッチに登録されたSHA-256と一致する必要があります。 |
 | URL | ブラウザーのログインやCookieを要求せず、直接ファイルを返す固定URL。共有ページ、期限付きリンク、HTMLのダウンロード画面は避けます。パスワードやトークンはURLに書きません。 |
 | 経路 | **GS750Eの管理IPから**配信元へ到達できること。サブネット外ならゲートウェイまたは経路、ホスト名ならDNS、宛先ポートへの通信許可が必要です。管理PCでの閲覧だけでは判定できません。 |
 | HTTPS | URLのホスト名に合った証明書と、GS750Eが信頼するCAまでの証明書チェーン、証明書の有効期間内のシステム時刻が必要です。起動直後の時刻同期にも注意してください。 |

@@ -1,12 +1,12 @@
-# OpenWrt for the NETGEAR GS750E
+# GS750E-L3 — OpenWrt-based Layer 3 Switch Firmware
 
-**English** · [日本語](README.ja.md) · [Editable sources](openwrt-gs750e-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/openwrt-gs750e/releases/tag/v1.0.0-rc1) · [Install and return to stock](INSTALL.md) · [日本語の導入・復旧手順](INSTALL.ja.md)
+**English** · [日本語](README.ja.md) · [Editable sources](openwrt-gs750e-project.tar.gz) · [v1.0.0-rc1](https://github.com/Yamar50/GS750E-L3/releases/tag/v1.0.0-rc1) · [Install and return to stock](INSTALL.md) · [日本語の導入・復旧手順](INSTALL.ja.md)
 
-This unofficial build adds hardware-assisted IPv4 and IPv6 routing between trusted VLANs on the GS750E. It targets the RTL8393M and uses OpenWrt `r38580-87b6393560` with Linux `6.18.64`.
+GS750E-L3 is unofficial firmware for the NETGEAR GS750E. It adds hardware-assisted IPv4 and IPv6 routing between trusted VLANs. It targets the RTL8393M and uses OpenWrt `r38580-87b6393560` with Linux `6.18.64`.
 
 ## Where to host LuCI and how to set its URL
 
-**To use LuCI with the GitHub firmware, place [gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) on an external web server without unpacking it.** To conserve flash space, the GitHub firmware downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
+**To use LuCI with GS750E-L3, place [gs750e-luci.tar.gz](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) on an external web server without unpacking it.** To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
 
 The official OpenWrt 24.10.0 image used during installation includes LuCI and needs no external web server.
 
@@ -21,15 +21,15 @@ printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' >
 
 [Server requirements, startup and login](LUCI.md) · [ASIC L3 setup and verification](L3.md)
 
-## Install from NETGEAR firmware
+## Install GS750E-L3 from NETGEAR firmware
 
-**Stock firmware → official OpenWrt → this GitHub build.** Back up the switch and leave one management cable to port 2. Updates erase settings.
+**Stock firmware → official OpenWrt → GS750E-L3.** Back up the switch and leave one management cable to port 2. Updates erase settings.
 
 | Step | Interface and download |
 |---|---|
 | 1 | In the vendor UI, switch to NETGEAR firmware 1.0.1.8 if needed.<br>Obtain the stock firmware from the official NETGEAR website or another trusted source. |
 | 2 | In that same UI, install the [official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix).<br>[OpenWrt download page and SHA-256 checksums](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) |
-| 3 | In official OpenWrt LuCI, install [this release's sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin). Clear **Keep settings**. |
+| 3 | In official OpenWrt LuCI, install [GS750E-L3 sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin). Clear **Keep settings**. |
 | 4 | Connect over SSH, run `passwd` and check version, L2 traffic, management and recovery after reboot. |
 | 5 | To return to stock, use the NETGEAR image from step 1 and the return procedure below. |
 
@@ -50,4 +50,4 @@ Use copper ports 1–48. SFP ports 49 and 50 are out of scope. ASIC forwarding c
 
 Yamar50 developed this unofficial project with assistance from OpenAI Codex. Provided without warranty. The original documentation and MIT-marked code use the [MIT license](MIT.txt). The Linux driver changes and on-link manager use [GPL-2.0](GPL-2.0.txt). Third-party code, including LuCI, retains its individual licenses and notices.
 
-[License map](LICENSES.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Additional notices](SUPPLEMENT.txt) · [Corresponding source](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [Build](BUILD.md) · [Checksums](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)
+[License map](LICENSES.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Additional notices](SUPPLEMENT.txt) · [Corresponding source](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst) · [Build](BUILD.md) · [Checksums](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/SHA256SUMS)

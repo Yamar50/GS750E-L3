@@ -1,4 +1,4 @@
-GS750E OpenWrt distribution
+GS750E-L3 distribution
 
 This distribution contains software under multiple licenses. See LICENSES.md
 for scope, source locations and notices. No single license covers the image.
@@ -9,4 +9,4 @@ Please retain THIRD-PARTY-NOTICES.txt, SUPPLEMENT.txt, the original notices
 and the applicable license texts with copies.
 
 Corresponding source for v1.0.0-rc1
-https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst
+https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-source.tar.zst

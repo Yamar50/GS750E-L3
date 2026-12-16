@@ -2,17 +2,17 @@
 
 [English](INSTALL.md) · [概要](README.ja.md) · [LuCI](LUCI.ja.md) · [ASIC L3](L3.ja.md) · [ライセンス](LICENSES.md)
 
-純正ファームウェアの管理画面で公式OpenWrtを導入し、そのOpenWrtを本プロジェクト版にアップグレードします。段階5は純正ファームウェアに戻す場合だけ行います。
+純正ファームウェアの管理画面で公式OpenWrtを導入し、そのOpenWrtをGS750E-L3にアップグレードします。段階5は純正ファームウェアに戻す場合だけ行います。
 
 | 段階 | 使用する画面 | 使用するファイル | 再起動後の確認 |
 |---|---|---|---|
 | 1. GS750Eの純正ファームウェアを1.0.1.8にする | 純正ファームウェアのWeb管理画面 | 純正ファームウェア1.0.1.8（`GS750E_V1.0.1.8.bix`）<br>※NETGEARの公式Webサイト等から入手してください。 | 純正ファームウェア1.0.1.8になっているか |
-| 2. 公式OpenWrt 24.10.0をインストールする | 純正ファームウェアのWeb管理画面 | [公式OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | 公式版に付属のLuCIで、概要画面にOpenWrt 24.10.0と表示されるか |
-| 3. 本プロジェクトのGitHub版に更新する | 段階2でインストールした公式OpenWrtのLuCI | [GS750E用 sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | SSHで `cat /rom/etc/gs750e-public` を実行すると `1.0.0-rc1` と表示されるか |
+| 2. 公式OpenWrt 24.10.0をインストールする | 純正ファームウェアのWeb管理画面 | [公式OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | 公式OpenWrtに付属のLuCIで、概要画面にOpenWrt 24.10.0と表示されるか |
+| 3. 公式OpenWrtからGS750E-L3にアップグレードする | 段階2でインストールした公式OpenWrtのLuCI | [GS750E-L3の sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | SSHで `cat /rom/etc/gs750e-public` を実行すると `1.0.0-rc1` と表示されるか |
 | 4. スイッチの管理や動作が正常に行えるか確認する。 | SSH<br>Web管理画面（LuCIを起動した場合のみ） | （使用しません） | 設定が保持され、SSH接続と端末間の通信ができるか |
-| 5. 純正ファームウェア1.0.1.8に戻す（任意） | 本プロジェクト版のSSH | 段階1の `GS750E_V1.0.1.8.bix` | 純正ファームウェア1.0.1.8に戻り、端末間でL2通信ができるか |
+| 5. 純正ファームウェア1.0.1.8に戻す（任意） | GS750E-L3のSSH | 段階1の `GS750E_V1.0.1.8.bix` | 純正ファームウェア1.0.1.8に戻り、端末間でL2通信ができるか |
 
-**段階2の公式OpenWrtにはLuCIが含まれています。** 外部Webサーバーを用意せずに、そのままLuCIから段階3の更新を行えます。段階3のGitHub版にはLuCI本体が含まれていないため、更新後はまずSSHで接続します。GitHub版でWeb管理を使う場合は、[別配布のLuCIをRAMに読み込む手順](LUCI.ja.md)に従ってください。
+**段階2の公式OpenWrtにはLuCIが含まれています。** 外部Webサーバーを用意せずに、そのままLuCIから段階3の更新を行えます。GS750E-L3にはLuCI本体が含まれていないため、アップグレード後はまずSSHで接続します。Web管理を使う場合は、[別配布のLuCIをRAMに読み込む手順](LUCI.ja.md)に従ってください。
 
 ## 準備
 
@@ -35,7 +35,7 @@ c385266b34030527f84c4cdcf6acdbc51cad16fd1e3136cba8552fd076602297  openwrt-24.10.
 386c6b54c8227279dc0b8a47f0d096865e76fcdcb536b41ee98d412076ee12fc  openwrt-gs750e-1.0.0-rc1-sysupgrade.bin
 ```
 
-[公式OpenWrtのSHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [GitHub版のSHA-256](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/SHA256SUMS)
+[公式OpenWrtのSHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [GS750E-L3のSHA-256](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0-rc1/SHA256SUMS)
 
 ## 1. 純正ファームウェアを1.0.1.8にする
 
@@ -51,9 +51,9 @@ c385266b34030527f84c4cdcf6acdbc51cad16fd1e3136cba8552fd076602297  openwrt-24.10.
 2. **Apply** を押し、更新と再起動が完了するまで待ちます。管理PCの有線側を `192.168.1.2/24` に変更します。ゲートウェイは不要です。
 3. [192.168.1.1](http://192.168.1.1/) でLuCIにログインします。**Status → Overview** で機種が **NETGEAR GS750E**、ファームウェアが **OpenWrt 24.10.0** であることを確認します。ここでは隔離を保ち、次の更新にだけ使います。
 
-## 3. GitHub版に更新する
+## 3. 公式OpenWrtからGS750E-L3にアップグレードする
 
-1. 公式版のLuCIで **System → Backup / Flash Firmware → Flash new firmware image → Flash image…** を開きます。
+1. 公式OpenWrtのLuCIで **System → Backup / Flash Firmware → Flash new firmware image → Flash image…** を開きます。
 2. `openwrt-gs750e-1.0.0-rc1-sysupgrade.bin` をアップロードします。表示されたSHA-256を上の値と照合します。
 3. **Keep settings and retain the current configuration** のチェックを外し、**Continue** を押します。ここで **Force upgrade** が必要と表示されたら中止します。
 4. 再起動後の初期管理はSSHです。管理PCで `ssh root@192.168.1.1` を実行し、スイッチ上で `passwd` を実行します。更新でホスト鍵が変わる場合があります。警告が出たら、接続先の機種とMAC、直結状態を確認してから、その機器の鍵だけを更新してください。
@@ -125,7 +125,7 @@ ssh root@192.168.1.1
 |---|---|
 | 1. 純正ファームウェア1.0.1.8の確認 | |
 | 2. 公式OpenWrtの機種・版数 | |
-| 3. GitHub版の版数・SHA-256 | |
+| 3. GS750E-L3の版数・SHA-256 | |
 | 4. L2・LuCI・再起動・必要に応じてIPv4/IPv6 ASIC転送 | |
 | 5. 純正ファームウェアへの復帰・再起動後の設定保持・L2転送・PC設定復元 | |
 
