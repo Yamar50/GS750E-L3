@@ -4,13 +4,13 @@
 
 For **NETGEAR GS750E** and **v1.0.0-rc1** only. Start with the NETGEAR interface, use official OpenWrt as an intermediate step, then upgrade from LuCI. Step 5 is optional.
 
-| Step | Where | File to select | After reboot |
+| Step | Where | File to use | After reboot |
 |---|---|---|---|
-| 1 | NETGEAR | `GS750E_V1.0.1.8.bix` inside the vendor ZIP<br>Obtain the stock firmware from the official NETGEAR website or another trusted source. | NETGEAR 1.0.1.8 |
-| 2 | NETGEAR | [Official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt download page and SHA-256 checksums](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | LuCI reports 24.10.0 |
-| 3 | Official OpenWrt LuCI | [GitHub sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | SSH reports `1.0.0-rc1` |
-| 4 | SSH and optional LuCI | No firmware write | Check switching and persistence |
-| 5 | SSH on this release | The NETGEAR file from step 1 | Check stock firmware and switching |
+| 1. Set the GS750E to stock firmware 1.0.1.8 | NETGEAR | `GS750E_V1.0.1.8.bix` inside the vendor ZIP<br>Obtain the stock firmware from the official NETGEAR website or another trusted source. | Is the GS750E running stock firmware 1.0.1.8? |
+| 2. Install official OpenWrt 24.10.0 | NETGEAR | [Official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt download page and SHA-256 checksums](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | Does the LuCI overview show OpenWrt 24.10.0? |
+| 3. Upgrade to this project’s GitHub release | Official OpenWrt LuCI | [GitHub sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | Does `cat /rom/etc/gs750e-public` over SSH show `1.0.0-rc1`? |
+| 4. Check management access, forwarding and operation after reboot | SSH and optional LuCI | No firmware write | Are settings preserved, and do SSH and forwarding between hosts still work? |
+| 5. Restore stock firmware 1.0.1.8 (optional) | SSH on this release | The NETGEAR file from step 1 | Is stock firmware 1.0.1.8 running again, and does Layer 2 forwarding work between hosts? |
 
 ## Before you start
 

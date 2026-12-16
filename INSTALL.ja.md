@@ -4,13 +4,13 @@
 
 対象は **NETGEAR GS750E**、導入先は **v1.0.0-rc1** です。純正ファームウェアの管理画面で公式OpenWrtを導入し、その管理画面で本プロジェクト版に更新します。手順5は純正ファームウェアに戻す場合だけ行います。
 
-| 段階 | 使用する画面 | 選択するファイル | 再起動後の確認 |
+| 段階 | 使用する画面 | 使用するファイル | 再起動後の確認 |
 |---|---|---|---|
-| 1 | NETGEAR | 純正ファームウェア1.0.1.8（`GS750E_V1.0.1.8.bix`）<br>※NETGEARの公式Webサイト等から入手してください。 | 純正ファームウェア1.0.1.8 |
-| 2 | NETGEAR | [公式OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | LuCIで24.10.0 |
-| 3 | 公式OpenWrtのLuCI | [GS750E用 sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | SSHで `1.0.0-rc1` |
-| 4 | SSHと任意のLuCI | 書き込みなし | 管理・転送・再起動 |
-| 5 | 本プロジェクト版のSSH | 手順1の `GS750E_V1.0.1.8.bix` | 純正ファームウェア1.0.1.8とL2転送 |
+| 1. GS750Eの純正ファームウェアを1.0.1.8にする | NETGEAR | 純正ファームウェア1.0.1.8（`GS750E_V1.0.1.8.bix`）<br>※NETGEARの公式Webサイト等から入手してください。 | 純正ファームウェア1.0.1.8になっているか |
+| 2. 公式OpenWrt 24.10.0をインストールする | NETGEAR | [公式OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | LuCIの概要画面にOpenWrt 24.10.0と表示されるか |
+| 3. 本プロジェクトのGitHub版に更新する | 公式OpenWrtのLuCI | [GS750E用 sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | SSHで `cat /rom/etc/gs750e-public` を実行すると `1.0.0-rc1` と表示されるか |
+| 4. 管理・通信・再起動後の動作を確認する | SSHと任意のLuCI | 書き込みなし | 設定が保持され、SSH接続と端末間の通信ができるか |
+| 5. 純正ファームウェア1.0.1.8に戻す（任意） | 本プロジェクト版のSSH | 手順1の `GS750E_V1.0.1.8.bix` | 純正ファームウェア1.0.1.8に戻り、端末間でL2通信ができるか |
 
 ## 準備
 

@@ -2,8 +2,8 @@ Path	Basis	Terms	SHA256
 .gitattributes	project	MIT for original work only, preserve embedded upstream terms	fb25a78a6381f5646d71aacea4486f6aeeeb03c4d71740227011024be0d20a8f
 .gitignore	project	MIT for original work only, preserve embedded upstream terms	c226d0cf2f301f95c8754fd924c85efca5eb8c2b142b3b8d10f2aa9f6dd498e4
 BUILD.md	project	MIT for original work only, preserve embedded upstream terms	0b8cb6d4c45f6cf0de0b9cd512ff3b0bc2e2534b8740ccf184ec7416226f8976
-INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	f91eb5d614b8e81f6d9780b6f794c711a5cb595a392684775ec3e925ce62042a
-INSTALL.md	project	MIT for original work only, preserve embedded upstream terms	21dba1fb8656ea0ba6433f71085880cd1a6723549b280ddb9127a52bd4163085
+INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	148d6d3c67133d4189918053ab75b148df87a25440bba1e3a43bdbf8fdca40b9
+INSTALL.md	project	MIT for original work only, preserve embedded upstream terms	f2270532e7f8488d675f6d0626e608f4a6c7c477afb7e8afb32a13abe3ebaeb0
 L3.ja.md	project	MIT for original work only, preserve embedded upstream terms	da0db87c090233aacebae44f2d7f82a5f67bd1399dfbb1da63068212fcc716cb
 L3.md	project	MIT for original work only, preserve embedded upstream terms	4a6335d2e6297715f94691f6cb42c2144c2b90eaae005f63601cd987e30926f7
 LICENSE	notices	See individual texts	5343efa7a5bea420220664cc07b6cc9648aaa1a592586ec93cf4dbba81cb9cf8
