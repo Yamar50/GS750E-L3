@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) · [概要](README.ja.md) · [LuCI](LUCI.ja.md) · [ASIC L3](L3.ja.md) · [ライセンス](LICENSES.md)
 
-純正ファームウェアの管理画面で公式OpenWrtを導入し、そのOpenWrtを本プロジェクト版にアップグレードします。手順5は純正ファームウェアに戻す場合だけ行います。
+純正ファームウェアの管理画面で公式OpenWrtを導入し、そのOpenWrtを本プロジェクト版にアップグレードします。段階5は純正ファームウェアに戻す場合だけ行います。
 
 | 段階 | 使用する画面 | 使用するファイル | 再起動後の確認 |
 |---|---|---|---|
@@ -39,7 +39,7 @@ c385266b34030527f84c4cdcf6acdbc51cad16fd1e3136cba8552fd076602297  openwrt-24.10.
 
 ## 1. 純正ファームウェアを1.0.1.8にする
 
-すでに1.0.1.8なら手順2へ進みます。1.0.1.10以降からのWeb導入では、[OpenWrtの機種別導入情報](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html)に従い、先に純正ファームウェア1.0.1.8へ戻します。
+すでに1.0.1.8なら段階2へ進みます。1.0.1.10以降からのWeb導入では、[OpenWrtの機種別導入情報](https://lists.infradead.org/pipermail/lede-commits/2023-January/017035.html)に従い、先に純正ファームウェア1.0.1.8へ戻します。
 
 1. 純正ファームウェアの管理画面で **System → Maintenance → Firmware Upgrade** を開きます。
 2. **Browse** で `GS750E_V1.0.1.8.bix` を選び、**Apply** を押します。

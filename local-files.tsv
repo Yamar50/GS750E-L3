@@ -2,7 +2,7 @@ Path	Basis	Terms	SHA256
 .gitattributes	project	MIT for original work only, preserve embedded upstream terms	fb25a78a6381f5646d71aacea4486f6aeeeb03c4d71740227011024be0d20a8f
 .gitignore	project	MIT for original work only, preserve embedded upstream terms	c226d0cf2f301f95c8754fd924c85efca5eb8c2b142b3b8d10f2aa9f6dd498e4
 BUILD.md	project	MIT for original work only, preserve embedded upstream terms	0b8cb6d4c45f6cf0de0b9cd512ff3b0bc2e2534b8740ccf184ec7416226f8976
-INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	213fae3bdade9de88f8c270db413fda509c9752c7cbb0cf8ef0dd46cdf2406a3
+INSTALL.ja.md	project	MIT for original work only, preserve embedded upstream terms	a426a2c7301dab9b025792a5f674ab490e7d6d306b804b1167827e86c2f8f3ae
 INSTALL.md	project	MIT for original work only, preserve embedded upstream terms	9f7ad0f83560fe5df4b553474d8d24918cdf9a224f6d6effb91985a2a98e7742
 L3.ja.md	project	MIT for original work only, preserve embedded upstream terms	da0db87c090233aacebae44f2d7f82a5f67bd1399dfbb1da63068212fcc716cb
 L3.md	project	MIT for original work only, preserve embedded upstream terms	4a6335d2e6297715f94691f6cb42c2144c2b90eaae005f63601cd987e30926f7
@@ -17,7 +17,7 @@ LICENSES/ca-copyright.txt	notices	See individual texts	1ae033c4679e4440848d2fcf6
 LUCI.ja.md	project	MIT for original work only, preserve embedded upstream terms	c4d2ea33723e5ec98a53fff2850134cc66ac0915259623f741fd3441f38691a6
 LUCI.md	project	MIT for original work only, preserve embedded upstream terms	04b3db57aaf71342d525aa6370f7c73d031914a0c0f988de0abfd77aa54ee872
 OPERATE.md	project	MIT for original work only, preserve embedded upstream terms	d124556abc8cee260a9ab4fbb929a199b145358040b070a0b4820640d9f12ff5
-README.ja.md	project	MIT for original work only, preserve embedded upstream terms	798d1c0928dd6c6688fe6e616a76310cc78d4e1107470b29a3caa9ccf4c96ef2
+README.ja.md	project	MIT for original work only, preserve embedded upstream terms	3be0fc0fa2358c80b4503bdd930db299f1dbd4fa8a4de054a9380f57c381b2f7
 README.md	project	MIT for original work only, preserve embedded upstream terms	3e2be1a515a6ad62bca49371accd2c13c58b70dd9c0296b1fc77b3d10751fadc
 REUSE.md	project	MIT for original work only, preserve embedded upstream terms	5b70e28e88518eed7df0731a1f5b979519f2c17d09834d19f2a570e3c88a5aac
 SUPPLEMENT.txt	notices	See individual texts	e1f3f666103476a209a25da8fc0235e6d143a916611add8c32a36fb1acc21457

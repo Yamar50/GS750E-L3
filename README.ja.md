@@ -25,13 +25,13 @@ printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/gs750e-luci.tar.gz' >
 
 **純正ファームウェア → 公式OpenWrt → このGitHub版** の順に進めます。各段階で設定が初期化されます。先に設定をPCに保存し、管理PCと2番ポートの直結1本だけにしてください。
 
-| 手順 | 使用する画面とファイル |
+| 段階 | 使用する画面とファイル |
 |---|---|
 | 1 | 管理画面から純正ファームウェア1.0.1.8に更新します。すでに同じ版なら省略します。<br>※NETGEARの公式Webサイト等から入手してください。 |
 | 2 | 純正ファームウェアの管理画面から [OpenWrt.orgの24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix) を入れます。<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) |
 | 3 | 公式OpenWrtのLuCIから [この版のsysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) を適用します。**Keep settings は外します。** |
 | 4 | SSHで `passwd` を実行し、版数、端末間通信、管理画面、再起動後の動作を確認します。 |
-| 5 | 純正ファームウェアに戻す場合は、手順1のファイルを使用します。 |
+| 5 | 純正ファームウェアに戻す場合は、段階1のファイルを使用します。 |
 
 **作業前に[画面操作・照合値・動作確認・純正ファームウェアへの復帰の手順書](INSTALL.ja.md)をお読みください。** 純正ファームウェアの管理画面に `sysupgrade.bin` は投入できません。更新中は電源を切らないでください。
 
