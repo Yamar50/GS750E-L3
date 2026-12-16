@@ -6,7 +6,40 @@
 
 The official OpenWrt 24.10.0 image used during installation includes LuCI and needs no external web server.
 
-Use a NAS or PC on the LAN, or an HTTPS server on the Internet that the GS750E can reach directly. After installation, set the root password over SSH. Substitute the direct download URL below and run these commands on the switch.
+**Open [http://192.168.1.1/](http://192.168.1.1/) in your browser.** Substitute the switch's management IP if it has changed. After the one-time HTTP launcher setup, you can sign in without specifying a port, preparing a certificate or keeping an SSH connection open.
+
+HTTP leaves passwords and sessions unencrypted. Limit access to a trusted management LAN. The download URL for the LuCI bundle can still use HTTPS.
+
+```text
+File server   → GS750E downloads the bundle, verifies SHA-256 and runs LuCI in RAM
+Admin browser → http://management-IP/ → LuCI on the GS750E
+```
+
+## 1. Update the RC1 launcher once
+
+The original RC1 image listens only inside the switch. Install this launcher once for both automatic and manual startup. It serves HTTP on port 80 of the management address. No firmware reflash is required.
+
+On your PC, run `ssh root@192.168.1.1`. Set a root password on the switch with `passwd` if you have not already done so. If LuCI is running, stop it with `/etc/init.d/gs750e-luci stop`. The installer refuses to replace customized launchers or override an existing HTTPS listener configuration.
+
+In a second terminal **on your PC**, download the [launcher](https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/gs750e-luci-external) and transfer it with curl and OpenSSH.
+
+```sh
+curl -fL https://raw.githubusercontent.com/Yamar50/GS750E-L3/main/gs750e-luci-external -o gs750e-luci-external &&
+    scp -O gs750e-luci-external root@192.168.1.1:/tmp/gs750e-luci-external
+```
+
+**On the switch over SSH**, check the digest and install only if it matches. If this fails, check the file and firmware version before proceeding.
+
+```sh
+echo '2bdf90b99e1bb826913c91dc54002eea3767528eab95881002a3f963b4ef4085  /tmp/gs750e-luci-external' | sha256sum -c - &&
+    sh /tmp/gs750e-luci-external install
+```
+
+## 2. Set the bundle URL and enable automatic startup
+
+Use a NAS or PC on your LAN or an Internet web server. For a manual upload, skip this step and follow “Manual startup without a server” below.
+
+For example, if the web root is `/var/www/html`, place the bundle at `/var/www/html/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz`. On the switch, replace the example with the actual file URL. Rename any existing manual upload at `/tmp/gs750e-luci.tar.gz` first because it takes precedence over the URL.
 
 ```sh
 printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
@@ -15,12 +48,21 @@ printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-l
     /etc/init.d/gs750e-luci start
 ```
 
-```text
-Web server                                      GS750E                                 Admin PC
-GS750E-L3-1.0.0-rc1-luci.tar.gz  ── fetch ──▶  verify SHA-256 → run LuCI in RAM  ◀── browser via SSH
+`probe` checks the download and the digest. On success, `enable` registers automatic startup and `start` launches the UI now. Startup briefly restarts `rpcd`.
+
+## 3. Open the management page
+
+Run these commands on the switch. `Boot enabled` confirms future automatic startup. `LuCI ready` confirms the running instance. Look for the management address after `HTTP=` in the log.
+
+```sh
+/etc/init.d/gs750e-luci enabled && echo 'Boot enabled'
+test -f /tmp/gs750e-luci/ready && echo 'LuCI ready'
+logread -e gs750e-luci
 ```
 
-The server only serves a static file. Once loaded, the GUI runs locally until LuCI or the switch restarts. Hosting it requires no PHP, SSH or database on the server, and no inbound Internet access to the switch.
+Open **[http://192.168.1.1/](http://192.168.1.1/)** on your PC and log in as `root` with the password you set. You can close SSH. Verify access again after reboot. The file server can go offline after startup until you restart the switch or the GUI.
+
+The launcher binds only to the first IPv4 address of `lan` at startup. After an IP change, reconnect over SSH at the new address and run `/etc/init.d/gs750e-luci restart` with the bundle available. Binding an IP does not prevent other VLANs from routing to that IP. Block untrusted networks with firewall rules or equivalent isolation.
 
 ## Server requirements
 
@@ -29,44 +71,17 @@ The server only serves a static file. Once loaded, the GUI runs locally until Lu
 - The switch management network needs a route, access to the server port and DNS for names. HTTPS needs a valid hostname, trusted certificate chain and correct time at boot. Testing the URL on the PC alone is insufficient.
 - Have the file reachable at startup. The loader allows about 45 seconds from the start of fetching. Each attempt is limited to 15 seconds with up to 5 seconds between network retries. A digest mismatch stops the loader immediately.
 
-## Configure once
-
-Place the file at `gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz` under the server's web root. For example, with `/var/www/html` as the root the full path is `/var/www/html/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz`.
-
-Log in over SSH and use `passwd` to set the root password. Stop any running UI with `/etc/init.d/gs750e-luci stop`. Rename any manually uploaded `/tmp/gs750e-luci.tar.gz` first, since that file takes priority over the URL. Replace the example URL with your own. Run on the switch.
-
-Use the commands at the top of this page.
-
-The probe downloads and verifies the file before enabling automatic startup and starting the service now. Check both boot enablement and actual readiness on the switch, then check them again after a reboot.
-
-```sh
-/etc/init.d/gs750e-luci enabled && echo 'Boot enabled'
-test -f /tmp/gs750e-luci/ready && echo 'LuCI ready'
-logread -e gs750e-luci
-```
-
-On your PC, keep the following connection open and visit [LuCI](http://127.0.0.1:18080/cgi-bin/luci/). Substitute the management IP if changed. The download URL and the login URL are separate.
-
-```sh
-ssh -N -L 127.0.0.1:18080:127.0.0.1:8080 root@192.168.1.1
-```
-
 ## Recovery
 
 If the file is unavailable, the switch continues booting without the GUI. Restore access and run `/etc/init.d/gs750e-luci restart` over SSH. Check routing, DNS, system time and server logs as needed. Compare the hosted file with `cat /etc/gs750e-luci.sha256`. Use `/etc/init.d/gs750e-luci disable` to disable automatic startup or `/etc/init.d/gs750e-luci stop` to stop the GUI now. Manual transfer also works without a web server.
 
 ## Manual startup without a server
 
-Set the switch's root password with `passwd` first. Download `GS750E-L3-1.0.0-rc1-luci.tar.gz` and `SHA256SUMS` from the **same release** as the firmware. On your computer, compare the digest against the list. For manual uploads, use the exact destination path `/tmp/gs750e-luci.tar.gz`. Replace the default management address if you changed it.
+Complete step 1. From the matching release, download the LuCI bundle and verify it against `SHA256SUMS`. In the download directory **on your PC**, run the following commands. Keep the destination filename unchanged.
 
 ```sh
 scp -O GS750E-L3-1.0.0-rc1-luci.tar.gz root@192.168.1.1:/tmp/gs750e-luci.tar.gz
 ssh root@192.168.1.1 '/sbin/gs750e-luci-external probe && /etc/init.d/gs750e-luci start'
-ssh -N -L 127.0.0.1:18080:127.0.0.1:8080 root@192.168.1.1
 ```
 
-Keep the last command running and open [LuCI over SSH](http://127.0.0.1:18080/cgi-bin/luci/). Login uses the switch's root account. Starting the UI briefly restarts `rpcd`. The bundle lives in RAM, so repeat the transfer and start after reboot. To diagnose startup, check `logread -e gs750e-luci` and `/tmp/gs750e-luci/ready`. Stop the UI with `/etc/init.d/gs750e-luci stop`.
-
-## Direct HTTPS access
-
-For direct HTTPS access, supply a dedicated matching certificate and key in `/etc/gs750e-luci.crt` and `/etc/gs750e-luci.key` (private key mode 0600). Put the management IPv4 address and port, e.g. `192.168.1.1:443`, in `/etc/gs750e-luci.listen`. Restrict management access before restarting the service. Never share a private key between switches.
+Log in as in step 3. A manual upload lives in RAM. Repeat the transfer and startup after reboot. The launcher stays installed.

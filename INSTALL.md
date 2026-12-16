@@ -65,7 +65,7 @@ ubus call service list '{"name":"ustpd"}'
 ```
 
 - Expect `netgear,gs750e`, `r38580-87b6393560`, `1.0.0-rc1`, carrier `1`, and speed `1000` with a gigabit peer. The route manager defaults to `0`. Look for `running` set to `true` for the RSTP daemon. Configuring a bridge is a separate step.
-- Attach a second isolated endpoint to port 3 with `192.168.1.3/24`. Allow ICMP on that endpoint and run `ping -c 5 192.168.1.3` from the PC. If [LuCI](LUCI.md) is running, log in and check the port status. Reboot the switch, then verify the version, password and L2 traffic again. A manually loaded UI needs to be transferred again.
+- Attach a second isolated endpoint to port 3 with `192.168.1.3/24`. Allow ICMP on that endpoint and run `ping -c 5 192.168.1.3` from the PC. After [HTTP setup and LuCI startup](LUCI.md), open [http://192.168.1.1/](http://192.168.1.1/), log in and check the port status. Reboot the switch, then verify the version, password and L2 traffic again. A manually loaded UI needs to be transferred again.
 - For an ASIC test, keep management on port 2. Use separate trusted VLANs on ports 3 and 4 with one endpoint each and a switch gateway in each subnet. Follow the [routing guide](L3.md) and compare hardware counters before and after IPv4 and IPv6 traffic between endpoints. Pinging only the switch cannot demonstrate offload. Disconnect test endpoints afterwards.
 
 ## 5. Return to NETGEAR 1.0.1.8

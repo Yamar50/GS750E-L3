@@ -8,4 +8,4 @@ Date	Component	Change	Implementation
 2026-12-16	LuCI	Stage runtime and UI files, prepare default theme	luci/assemble.py
 2026-12-16	LuCI	Add RSTP panels and create RAM bundle	luci/bundle.py
 2026-12-16	Route management	Install host route service	package/gs750e-onlinkd/
-2026-12-16	LuCI loader	Load digest-pinned bundle into RAM	overlay/sbin/gs750e-luci-external
+2026-12-16	LuCI loader	Verify the RAM bundle and serve HTTP on the management IPv4 address only	overlay/sbin/gs750e-luci-external

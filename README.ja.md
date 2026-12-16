@@ -10,14 +10,9 @@ GS750E-L3は、NETGEAR GS750E用の非公式ファームウェアです。スイ
 
 導入途中で使う公式OpenWrt 24.10.0にはLuCIが含まれているため、この準備は不要です。
 
-配信元は、GS750Eから直接ファイルを取得できるLAN内のNASやPC、またはインターネット上のHTTPSサーバーです。導入後にSSHでrootパスワードを設定し、次のURLを実際のファイルのURLに置き換えて、GS750Eで実行します。
+**管理画面は [http://192.168.1.1/](http://192.168.1.1/) で開きます。** 管理IPを変更した場合は、そのアドレスに読み替えてください。初回に[HTTP用の起動スクリプトを設定](LUCI.ja.md)すると、以降はブラウザーだけでログインできます。ポート番号の入力や証明書の準備は不要です。
 
-```sh
-printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
-/sbin/gs750e-luci-external probe &&
-    /etc/init.d/gs750e-luci enable &&
-    /etc/init.d/gs750e-luci start
-```
+管理画面はHTTPで、パスワードやセッションは暗号化されません。信頼できる管理LANだけからアクセスを許可してください。LuCIの配信元にはHTTPSのURLも使えます。
 
 [配信元の要件・配置例・ブラウザーでの開き方](LUCI.ja.md) · [ASIC L3ルーティングの設定と確認](L3.ja.md)
 

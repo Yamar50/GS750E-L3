@@ -10,14 +10,9 @@ GS750E-L3 is unofficial firmware for the NETGEAR GS750E. It adds hardware-assist
 
 The official OpenWrt 24.10.0 image used during installation includes LuCI and needs no external web server.
 
-Use a NAS or PC on the LAN, or an HTTPS server on the Internet that the GS750E can reach directly. After installation, set the root password over SSH. Substitute the direct download URL below and run these commands on the switch.
+**Open [http://192.168.1.1/](http://192.168.1.1/) in your browser.** Substitute the switch's management IP if it has changed. After the [one-time HTTP launcher setup](LUCI.md), you can sign in without specifying a port, preparing a certificate or keeping an SSH connection open.
 
-```sh
-printf '%s\n' 'https://files.example.org/gs750e/v1.0.0-rc1/GS750E-L3-1.0.0-rc1-luci.tar.gz' > /etc/gs750e-luci.url
-/sbin/gs750e-luci-external probe &&
-    /etc/init.d/gs750e-luci enable &&
-    /etc/init.d/gs750e-luci start
-```
+HTTP leaves passwords and sessions unencrypted. Limit access to a trusted management LAN. The download URL for the LuCI bundle can still use HTTPS.
 
 [Server requirements, startup and login](LUCI.md) · [ASIC L3 setup and verification](L3.md)
 
