@@ -2,7 +2,7 @@
 
 [日本語](LUCI.ja.md) · [Install](INSTALL.md) · [ASIC L3](L3.md)
 
-**The switch can fetch the [LuCI bundle directly from GitHub](https://raw.githubusercontent.com/Yamar50/GS750E-L3/v1.0.0/bundles/GS750E-L3-1.0.0-luci.tar.gz).** To host it yourself, serve the same file without unpacking it. To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
+To start LuCI automatically, download the [LuCI bundle](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0/GS750E-L3-1.0.0-luci.tar.gz) and **place it on a web server the GS750E can reach.** Leave the file compressed. To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
 
 The official OpenWrt 24.10.0 image used during installation includes LuCI and needs no external web server.
 
@@ -37,12 +37,14 @@ echo '2bdf90b99e1bb826913c91dc54002eea3767528eab95881002a3f963b4ef4085  /tmp/gs7
 
 ## 2. Set the bundle URL and enable automatic startup
 
-If the switch can access the Internet, run this example as written in its SSH session. No separate hosting PC is required. For a directly attached PC and switch with no Internet access, skip to “Manual startup without a server” below.
+If you do not have a web server, skip to “Manual startup without a server” below.
 
-To use a NAS or PC on your LAN, replace only the URL. With a web root of `/var/www/html`, for example, place the file at `/var/www/html/gs750e/GS750E-L3-1.0.0-luci.tar.gz`. Rename any manual upload at `/tmp/gs750e-luci.tar.gz` first because it takes precedence over the URL.
+This example uses a web server on your LAN at `192.168.1.10` with the web root `/var/www/html`. Place the bundle at `/var/www/html/gs750e/GS750E-L3-1.0.0-luci.tar.gz`.
+
+**On the switch over SSH**, replace the example URL with the URL of the file on your server and run the commands below. Rename any manual upload at `/tmp/gs750e-luci.tar.gz` first because it takes precedence over the URL.
 
 ```sh
-printf '%s\n' 'https://raw.githubusercontent.com/Yamar50/GS750E-L3/v1.0.0/bundles/GS750E-L3-1.0.0-luci.tar.gz' > /etc/gs750e-luci.url
+printf '%s\n' 'http://192.168.1.10/gs750e/GS750E-L3-1.0.0-luci.tar.gz' > /etc/gs750e-luci.url
 /sbin/gs750e-luci-external probe &&
     /etc/init.d/gs750e-luci enable &&
     /etc/init.d/gs750e-luci start

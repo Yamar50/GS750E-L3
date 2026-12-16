@@ -6,7 +6,7 @@ GS750E-L3 is unofficial firmware for the NETGEAR GS750E. It adds hardware-assist
 
 ## Where to host LuCI and how to set its URL
 
-**The switch can fetch the [LuCI bundle directly from GitHub](https://raw.githubusercontent.com/Yamar50/GS750E-L3/v1.0.0/bundles/GS750E-L3-1.0.0-luci.tar.gz).** To host it yourself, serve the same file without unpacking it. To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
+To start LuCI automatically, download the [LuCI bundle](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0/GS750E-L3-1.0.0-luci.tar.gz) and **place it on a web server the GS750E can reach.** Leave the file compressed. To conserve flash space, the switch downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
 
 The official OpenWrt 24.10.0 image used during installation includes LuCI and needs no external web server.
 
