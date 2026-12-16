@@ -9,7 +9,7 @@
 | 1. GS750Eの純正ファームウェアを1.0.1.8にする | 純正ファームウェアのWeb管理画面 | 純正ファームウェア1.0.1.8（`GS750E_V1.0.1.8.bix`）<br>※NETGEARの公式Webサイト等から入手してください。 | 純正ファームウェア1.0.1.8になっているか |
 | 2. 公式OpenWrt 24.10.0をインストールする | 純正ファームウェアのWeb管理画面 | [公式OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | 公式版に付属のLuCIで、概要画面にOpenWrt 24.10.0と表示されるか |
 | 3. 本プロジェクトのGitHub版に更新する | 段階2でインストールした公式OpenWrtのLuCI | [GS750E用 sysupgrade.bin](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/openwrt-gs750e-1.0.0-rc1-sysupgrade.bin) | SSHで `cat /rom/etc/gs750e-public` を実行すると `1.0.0-rc1` と表示されるか |
-| 4. 管理・通信・再起動後の動作を確認する | SSH<br>Web管理画面（LuCIを起動した場合のみ） | （使用しません） | 設定が保持され、SSH接続と端末間の通信ができるか |
+| 4. スイッチの管理や動作が正常に行えるか確認する。 | SSH<br>Web管理画面（LuCIを起動した場合のみ） | （使用しません） | 設定が保持され、SSH接続と端末間の通信ができるか |
 | 5. 純正ファームウェア1.0.1.8に戻す（任意） | 本プロジェクト版のSSH | 段階1の `GS750E_V1.0.1.8.bix` | 純正ファームウェア1.0.1.8に戻り、端末間でL2通信ができるか |
 
 **段階2の公式OpenWrtにはLuCIが含まれています。** 外部Webサーバーを用意せずに、そのままLuCIから段階3の更新を行えます。段階3のGitHub版にはLuCI本体が含まれていないため、更新後はまずSSHで接続します。GitHub版でWeb管理を使う場合は、[別配布のLuCIをRAMに読み込む手順](LUCI.ja.md)に従ってください。
