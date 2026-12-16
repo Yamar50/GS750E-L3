@@ -2,7 +2,9 @@
 
 [English](LUCI.md) · [導入手順](INSTALL.ja.md) · [ASIC L3](L3.ja.md)
 
-**LuCIを使う場合は、[gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** GS750EのフラッシュROMにはLuCI本体が収まらないため、起動時に指定のURLから取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
+**GitHub版でLuCIを使う場合は、[gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) を展開せず、外部のWebサーバーに置いてください。** GitHub版ではフラッシュROMの空き容量が限られるため、起動時に指定のURLから取得してRAM上で実行します。**取得できない場合はLuCIなしで起動します。** スイッチの転送機能とSSHは引き続き利用できます。
+
+導入途中で使う公式OpenWrt 24.10.0にはLuCIが含まれているため、この準備は不要です。
 
 配信元は、GS750Eから直接ファイルを取得できるLAN内のNASやPC、またはインターネット上のHTTPSサーバーです。導入後にSSHでrootパスワードを設定し、次のURLを実際のファイルのURLに置き換えて、GS750Eで実行します。
 

@@ -6,7 +6,9 @@ This unofficial build adds hardware-assisted IPv4 and IPv6 routing between trust
 
 ## Where to host LuCI and how to set its URL
 
-**To use LuCI, place [gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) on an external web server without unpacking it.** LuCI does not fit alongside the firmware in flash. The GS750E downloads the file at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
+**To use LuCI with the GitHub firmware, place [gs750e-luci.tar.gz](https://github.com/Yamar50/openwrt-gs750e/releases/download/v1.0.0-rc1/gs750e-luci.tar.gz) on an external web server without unpacking it.** To conserve flash space, the GitHub firmware downloads LuCI at startup and runs it in RAM. **If the download fails, the switch boots without LuCI.** Switching and SSH remain available.
+
+The official OpenWrt 24.10.0 image used during installation includes LuCI and needs no external web server.
 
 Use a NAS or PC on the LAN, or an HTTPS server on the Internet that the GS750E can reach directly. After installation, set the root password over SSH. Substitute the direct download URL below and run these commands on the switch.
 
