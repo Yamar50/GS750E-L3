@@ -2,7 +2,7 @@
 
 [日本語](INSTALL.ja.md) · [Overview](README.md) · [LuCI](LUCI.md) · [ASIC L3](L3.md) · [Licenses](LICENSES.md)
 
-For **NETGEAR GS750E** and **v1.0.0-rc1** only. Start with the NETGEAR interface, use official OpenWrt as an intermediate step, then upgrade from LuCI. Step 5 is optional.
+Install official OpenWrt through the stock firmware’s web interface, then upgrade OpenWrt to this project’s build. Follow step 5 only if you want to restore the stock firmware.
 
 | Step | Where | File to use | After reboot |
 |---|---|---|---|
