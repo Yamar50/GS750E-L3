@@ -1,0 +1,116 @@
+# run-all, tests 7f59e601f1ce7a51083d2ecb5300ee5d25acb8f5 (sum 9ecb6ac8), on lan3 lan4 lan5 lan6 lan7 lan8 free lan9 (6.18.68, r-191815ac8, 2026-12-17 13:09:32)
+# system type		: Realtek RTL8393M rev D (6290)
+test                          PASS  FAIL  SKIP  NOTE  kernel  left   sec  result
+l3-standalone-vlan-routing       2     0     0     0       0     0    15  ok
+l3-ipv6-src-route                3     0     0     1       0     0     9  ok
+eth-tx-reclaim                   1     2     0     0       0     0    20  FAIL
+fdb-cross-db-vlan                6     0     0     0       0     0    12  ok
+bridge-basics                   11     6     0     0       0     0    88  FAIL
+bridge-multicast                 9     1     0     0       0     0    45  FAIL
+port-separation                  9     0     0     1       0     0    75  ok
+l2-bucket                        9     0     0     1       0     0    84  ok
+host-delivery                   21    11     0     8       0     0    95  FAIL
+bridge-unaware-isolation         4     0     0     0       0     0    14  ok
+bridge-qinq                     10     0     0     0       0     0    66  ok
+l3-hw-contract                   7     0     0     0       0     0    48  ok
+l3-vlan-separation              13     0     0     0       0     0    85  ok
+l3-bridge-vid                    8     0     0     3       0     0   121  ok
+nexthop-conflicts                9     0     0     0       0     0    61  ok
+l3-isolation                     4     0     0     0       0     0    39  ok
+tc-vs-l3                        10     2     0     0       0     0    82  FAIL
+tc-flower                       26     3     0    12       0     0    26  FAIL
+tc-rate                          2     0     0     4       0     0    21  ok
+l3-write-failure                 0     0     1     0       0     0     1  SKIP (the driver has no pie_fail parameter (l3-write-failure.diff))
+qos-ets-qtbf                     0     0     1     0       0     0    13  SKIP (the driver does not offload ETS: qdisc ets 10: root refcnt 2 ban)
+two-bridges                      4     2     0     0       0     0    95  FAIL
+l3-gateway-gone                  4     0     0     0       0     0    37  ok
+l3-gateway-move                  2     0     0     0       0     0    32  ok
+lag-hw                          15     0     0     1       0     0   151  ok
+
+bridge-basics: FAIL: U2. learning                                       1 of 7 checks failed
+bridge-basics:       - external entry moves: no
+bridge-basics: FAIL: U3. flooding                                       3 of 10 checks failed
+bridge-basics:       - unknown unicast, flood off (came through)
+bridge-basics:       - multicast, mcast_flood off (came through)
+bridge-basics:       - broadcast, bcast_flood off (came through)
+bridge-basics: FAIL: A2. learning                                       1 of 7 checks failed
+bridge-basics:       - external entry moves: no
+bridge-basics: FAIL: A3. flooding                                       3 of 10 checks failed
+bridge-basics:       - unknown unicast, flood off (came through)
+bridge-basics:       - multicast, mcast_flood off (came through)
+bridge-basics:       - broadcast, bcast_flood off (came through)
+bridge-basics: FAIL: L1. locked port                                    2 of 11 checks failed
+bridge-basics:       - an address of the other port (came through)
+bridge-basics:       - the address of the bridge (came through)
+bridge-basics: FAIL: L3. MAB: moving and flushing                       1 of 5 checks failed
+bridge-basics:       - moves to an unlocked port: no
+bridge-multicast: FAIL: M2. two groups, one MAC address                    3 of 9 checks failed
+bridge-multicast:       - first, second deleted (lost)
+bridge-multicast:       - second, first deleted (lost)
+bridge-multicast:       - one source, the other deleted (lost)
+eth-tx-reclaim: FAIL: 2. nobody answers, the send buffer of ping           sent=12/40 in 5.4 s
+eth-tx-reclaim: FAIL: 3. the port comes back from a deleted namespace      after 4 s
+host-delivery: NOTE: 1. unknown groups reach the CPU as well: that says nothing about joining, "joined" and "ptp" would arrive without it
+host-delivery: NOTE: 2. unknown groups reach the CPU as well: that says nothing about joining, "joined" and "ptp" would arrive without it
+host-delivery: FAIL: 3a. VLAN-unaware bridge: addresses                         1 of 4 missing
+host-delivery:       - second (0 of 2)
+host-delivery: FAIL: 3b. VLAN-unaware bridge: promiscuous                       1 of 1 missing
+host-delivery:       - unicast (0 of 2)
+host-delivery: NOTE: 3. unknown groups reach the CPU as well: that says nothing about joining, "joined" and "ptp" would arrive without it
+host-delivery: FAIL: 4a. VLAN-aware bridge: addresses                           1 of 4 missing
+host-delivery:       - second (0 of 2)
+host-delivery: FAIL: 4b. VLAN-aware bridge: promiscuous                         1 of 1 missing
+host-delivery:       - unicast (0 of 2)
+host-delivery: NOTE: 4. unknown groups reach the CPU as well: that says nothing about joining, "joined" and "ptp" would arrive without it
+host-delivery: FAIL: 5a. VLAN on a port, VLAN-unaware bridge: addresses         1 of 4 missing
+host-delivery:       - second (0 of 2)
+host-delivery: FAIL: 5b. VLAN on a port, VLAN-unaware bridge: promiscuous       1 of 1 missing
+host-delivery:       - unicast (0 of 2)
+host-delivery: NOTE: 5. unknown groups reach the CPU as well: that says nothing about joining, "joined" and "ptp" would arrive without it
+host-delivery: FAIL: 6b. VLAN on a port, VLAN-aware bridge: promiscuous         1 of 1 missing
+host-delivery:       - unicast (0 of 2)
+host-delivery: NOTE: 6. unknown groups reach the CPU as well: that says nothing about joining, "joined" and "ptp" would arrive without it
+host-delivery: FAIL: 7a. VLAN on a VLAN-unaware bridge: addresses               1 of 4 missing
+host-delivery:       - second (0 of 2)
+host-delivery: FAIL: 7b. VLAN on a VLAN-unaware bridge: promiscuous             1 of 1 missing
+host-delivery:       - unicast (0 of 2)
+host-delivery: NOTE: 7. unknown groups reach the CPU as well: that says nothing about joining, "joined" and "ptp" would arrive without it
+host-delivery: FAIL: 8a. VLAN on a VLAN-aware bridge: addresses                 1 of 4 missing
+host-delivery:       - second (0 of 2)
+host-delivery: FAIL: 8b. VLAN on a VLAN-aware bridge: promiscuous               1 of 1 missing
+host-delivery:       - unicast (0 of 2)
+host-delivery: NOTE: 8. unknown groups reach the CPU as well: that says nothing about joining, "joined" and "ptp" would arrive without it
+l2-bucket: NOTE: 2. 4 in the hash table in 1 bucket(s) of 4, 64 in the CAM
+l3-bridge-vid: NOTE: 2. the route stays with the CPU (rt_trap)
+l3-bridge-vid: NOTE: 5. before a port joined: IPv4 rt_trap, IPv6 rt_trap
+l3-bridge-vid: NOTE: 6. the route stays with the CPU (rt_trap)
+l3-ipv6-src-route: NOTE: 1. flag of the plain route: rt_trap, next to a source-specific one: none
+lag-hw: NOTE: 12. the CPU routes what comes in through the bond
+port-separation: NOTE: 9. the driver does not take VID 4080 4094 on a port; not counted
+tc-flower: FAIL: K. vlan_id, not untagged           other frame: lost
+tc-flower: FAIL: K. vlan_id, not a priority tag     other frame: lost
+tc-flower: FAIL: K. vlan_id 0, a priority tag       matching frame: arrived
+tc-flower: NOTE: K. src_mac: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. src_mac with a mask: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. ip_tos: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. ip_tos with a mask: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. IPv6 src_ip with a prefix: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. IPv6 ip_tos: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. vlan_prio: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. vlan_id and prio: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. vlan_prio of a priority tag: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. five keys, one off: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: K. indev: not offloaded: RTNETLINK answers: Not supported
+tc-flower: NOTE: A1. pass before drop: not offloaded: RTNETLINK answers: Not supported
+tc-rate: NOTE: 2. matchall police: not offloaded: RTNETLINK answers: Not supported
+tc-rate: NOTE: 3. flower police: not offloaded: RTNETLINK answers: Not supported
+tc-rate: NOTE: 4. broadcast police: not offloaded: RTNETLINK answers: Not supported
+tc-rate: NOTE: 5. root tbf: not offloaded
+tc-vs-l3: FAIL: 9. pref 10 trap, added after pref 20 drop                  gw=0/20 hits pref 10=0 pref 20=20 (want all)
+tc-vs-l3: FAIL: 10. pref 10 drop, added after pref 20 trap                 gw=20/20 hits pref 10=0 pref 20=20 (want none)
+two-bridges: FAIL: 3. both VLAN-aware, the same VLAN, untagged                1 of 9 checks failed
+two-bridges:       - after its twin has spoken: 0 of 10 arrived
+two-bridges: FAIL: 4. both VLAN-aware, the same VLAN, tagged                  1 of 9 checks failed
+two-bridges:       - after its twin has spoken: 0 of 10 arrived
+logs: /tmp/agent-bench/output
+16 test(s) ok, 7 not ok, 2 skipped: l3-write-failure qos-ets-qtbf

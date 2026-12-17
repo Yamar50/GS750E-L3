@@ -1,0 +1,74 @@
+diff --git a/target/linux/realtek/files-6.18/drivers/net/dsa/rtl_otto/otto_l3.c b/target/linux/realtek/files-6.18/drivers/net/dsa/rtl_otto/otto_l3.c
+index 4af88ebec1b6c3969055b294eba7ca46c0763854..37c0c435093b08f43fe3aa274bcdecc9a4b2356c 100644
+--- a/target/linux/realtek/files-6.18/drivers/net/dsa/rtl_otto/otto_l3.c
++++ b/target/linux/realtek/files-6.18/drivers/net/dsa/rtl_otto/otto_l3.c
+@@ -4266,6 +4266,24 @@ static int otto_l3_fib_del_v4(struct otto_l3_ctrl *ctrl, struct fib_entry_notifi
+ 	return 0;
+ }
+ 
++/* Call after excluding nexthop objects. A directly connected host has
++ * exactly one neighbour to resolve, the destination itself. A connected
++ * prefix cannot be represented by a single hardware next hop.
++ */
++static const struct in6_addr *otto_l3_fib_v6_nexthop(const struct fib6_info *rt)
++{
++	const struct in6_addr *dst = &rt->fib6_dst.addr;
++
++	if (rt->fib6_nh->fib_nh_gw_family == AF_INET6)
++		return &rt->fib6_nh->fib_nh_gw6;
++
++	if (!rt->fib6_nh->fib_nh_gw_family && rt->fib6_dst.plen == 128 &&
++	    ipv6_addr_type(dst) == IPV6_ADDR_UNICAST)
++		return dst;
++
++	return NULL;
++}
++
+ /* A route that carries a nexthop object keeps its next hop elsewhere, and its
+  * next hop array is not allocated behind it at all, so nothing that reads
+  * one may run before the object itself has been ruled out.
+@@ -4306,7 +4324,7 @@ static int otto_l3_fib_check_v6(struct otto_l3_ctrl *ctrl, struct fib6_info *rt,
+ 	if (ipv6_addr_any(&rt->fib6_dst.addr) || ipv6_addr_loopback(&rt->fib6_dst.addr))
+ 		return -EOPNOTSUPP;
+ 
+-	if (rt->fib6_nh->fib_nh_gw_family != AF_INET6)
++	if (!otto_l3_fib_v6_nexthop(rt))
+ 		return -EOPNOTSUPP;
+ 
+ 	/* The hardware would forward bare what the tunnel has to encapsulate */
+@@ -4683,7 +4701,7 @@ static int otto_l3_fib_add_v6(struct otto_l3_ctrl *ctrl, struct fib6_entry_notif
+ 	if (otto_l3_fib_check_v6(ctrl, rt, members))
+ 		goto not_offloaded;
+ 
+-	gw = &rt->fib6_nh->fib_nh_gw6;
++	gw = otto_l3_fib_v6_nexthop(rt);
+ 	ndev = rt->fib6_nh->fib_nh_dev;
+ 
+ 	/* Without a switch port or a VID under its device a route waits for
+@@ -4803,6 +4821,7 @@ static int otto_l3_fib_del_v6(struct otto_l3_ctrl *ctrl, struct fib6_entry_notif
+ {
+ 	struct fib6_info *rt = info->rt;
+ 	struct otto_l3_route *route;
++	const struct in6_addr *gw;
+ 
+ 	if (rt->fib6_type == RTN_LOCAL || rt->fib6_type == RTN_ANYCAST)
+ 		return otto_l3_fib_del_v6_local(ctrl, rt);
+@@ -4836,13 +4855,15 @@ static int otto_l3_fib_del_v6(struct otto_l3_ctrl *ctrl, struct fib6_entry_notif
+ 	 * already cleared, so the gateway is what says whether this is the
+ 	 * route that was programmed.
+ 	 */
+-	if (!route || !ipv6_addr_equal(&route->gw_ip, &rt->fib6_nh->fib_nh_gw6)) {
++	gw = otto_l3_fib_v6_nexthop(rt);
++	if (!route || !ipv6_addr_equal(&route->gw_ip, gw) ||
++	    (!rt->fib6_nh->fib_nh_gw_family &&
++	     route->gw_ifindex != rt->fib6_nh->fib_nh_dev->ifindex)) {
+ 		/* Most IPv6 routes are never offloaded, so this is the ordinary
+ 		 * case rather than a failure.
+ 		 */
+ 		dev_dbg(ctrl->dev, "no route %pI6c/%d via %pI6c\n",
+-			&rt->fib6_dst.addr, rt->fib6_dst.plen,
+-			&rt->fib6_nh->fib_nh_gw6);
++			&rt->fib6_dst.addr, rt->fib6_dst.plen, gw);
+ 		return 0;
+ 	}
+ 

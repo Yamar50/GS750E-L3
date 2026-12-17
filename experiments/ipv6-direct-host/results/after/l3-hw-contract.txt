@@ -1,0 +1,9 @@
+# l3-hw-contract on lan3-lan4 / lan5-lan6 (6.18.68, 2026-12-17 13:18:24)
+PASS: 1. IPv4 HW offload, request arrives with ttl 63            rx=20/20 cpu_tx=0 ttl=63
+PASS: 2. IPv4 TTL=1 exception trapped to CPU                     time_exceeded=5/5
+PASS: 3. IPv6 HW offload, request arrives with hop limit 63      rx=20/20 cpu_tx=0 hlim=63
+PASS: 4. IPv6 Hop Limit=1 exception trapped to CPU               time_exceeded=5/5
+PASS: 5. GW_MAC_ERR: non-switch DMAC on routed prefix bridged    rx=10/10 ttl at the gateway=64 (want 64)
+PASS: 6. LPM: /28 blackhole beats /24, delete restores HW /24    bh=0/5 sent=6 restored=20/20 cpu_tx=0
+PASS: 7. Egress MAC change fallback + restore to HW offload      chg=10/10 back=20/20 cpu_tx=0
+SUMMARY: PASS=7 FAIL=0

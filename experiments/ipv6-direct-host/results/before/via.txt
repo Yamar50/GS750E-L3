@@ -1,0 +1,73 @@
+PHASE diag-off-13898 off
+GH off v4
+route4=0
+203.0.113.0/24 via 198.51.100.2 dev br_l3c.10 rt_offload
+GH off v6
+route6=0
+2001:db8:113::/64 via 2001:db8:10::2 dev br_l3c.10 metric 1024 rt_offload pref medium
+via6ping=0
+PHASE diag-manual-21084 manual
+GH manual v4
+route4=0
+203.0.113.0/24 via 198.51.100.2 dev br_l3c.10 rt_offload
+GH manual v6
+route6=0
+2001:db8:113::/64 via 2001:db8:10::2 dev br_l3c.10 metric 1024 rt_offload pref medium
+via6ping=0
+PHASE diag-on-11705 on
+GH on v4
+route4=0
+203.0.113.0/24 via 198.51.100.2 dev br_l3c.10 rt_offload
+GH on v6
+route6=0
+2001:db8:113::/64 via 2001:db8:10::2 dev br_l3c.10 metric 1024 rt_offload pref medium
+via6ping=0
+PHASE diag-manual-9794 manual
+GH manual v4
+route4=0
+203.0.113.0/24 via 198.51.100.2 dev br_l3c.10 rt_offload
+GH manual v6
+route6=0
+2001:db8:113::/64 via 2001:db8:10::2 dev br_l3c.10 metric 1024 rt_offload pref medium
+via6ping=0
+PHASE diag-on-10032 on
+GH on v4
+route4=0
+203.0.113.0/24 via 198.51.100.2 dev br_l3c.10 rt_offload
+GH on v6
+route6=0
+2001:db8:113::/64 via 2001:db8:10::2 dev br_l3c.10 metric 1024 rt_offload pref medium
+via6ping=0
+PHASE diag-off-30718 off
+GH off v4
+route4=0
+203.0.113.0/24 via 198.51.100.2 dev br_l3c.10 rt_offload
+GH off v6
+route6=0
+2001:db8:113::/64 via 2001:db8:10::2 dev br_l3c.10 metric 1024 rt_offload pref medium
+via6ping=0
+PHASE diag-on-32611 on
+GH on v4
+route4=0
+203.0.113.0/24 via 198.51.100.2 dev br_l3c.10 rt_offload
+GH on v6
+route6=0
+2001:db8:113::/64 via 2001:db8:10::2 dev br_l3c.10 metric 1024 rt_offload pref medium
+via6ping=0
+PHASE diag-off-3252 off
+GH off v4
+route4=0
+203.0.113.0/24 via 198.51.100.2 dev br_l3c.10 rt_offload
+GH off v6
+route6=0
+2001:db8:113::/64 via 2001:db8:10::2 dev br_l3c.10 metric 1024 rt_offload pref medium
+via6ping=0
+PHASE diag-manual-9102 manual
+GH manual v4
+route4=0
+203.0.113.0/24 via 198.51.100.2 dev br_l3c.10 rt_offload
+GH manual v6
+route6=0
+2001:db8:113::/64 via 2001:db8:10::2 dev br_l3c.10 metric 1024 rt_offload pref medium
+via6ping=0
+diag-complete

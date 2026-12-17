@@ -1,0 +1,18 @@
+# lag-hw on lan3-lan4 / lan5-lan6 / lan7-lan8 (6.18.68, 2026-12-17 13:30:20)
+PASS: 1. client to bond, forwarded by the switch                 lan4=32 lan6=32 of 64 cpu=0
+PASS: 2. 16 flows use both members                               lan4=32 lan6=32 of 64
+PASS: 3. a broadcast to the bond arrives once                    lan4=0 lan6=5 of 5
+PASS: 4. a broadcast from the bond does not come back to it      lan8=5 of 5, back on lan4=0 lan6=0 (want 5, 0, 0)
+PASS: 5. lan3 down: everything through lan5                      lan4=0 lan6=64 of 64
+PASS: 6. lan3 up again: both members                             lan4=32 lan6=32 of 64
+PASS: 7. lan5 loses its link: everything through lan3            lan4=64 lan6=0 of 64
+PASS: 8. lan5 has a link again: both members                     lan4=32 lan6=32 of 64
+PASS: 9. lan3 goes down under traffic                            lost=1 of 480 (want 0 to 40)
+PASS: 10. lan3 leaves the bond, stays up: everything through lan5 lan4=0 lan6=64 of 64
+PASS: 11. lan3 joins again: both members                         lan4=32 lan6=32 of 64
+PASS: 11a. layer2+3: 16 UDP flows of one address pair share a member lan4=0 lan6=64 of 64 cpu=0
+PASS: 11b. layer3+4: they use both, forwarded by the switch      lan4=32 lan6=32 of 64 cpu=0
+PASS: 12. routed from VLAN 20 on the bond                        gw=64/64 cpu_tx=64 rt_offload
+NOTE: 12. the CPU routes what comes in through the bond
+PASS: 13. not routed from VLAN 99, which has no upper            gw=0/64 sent=64 (want 0)
+SUMMARY: PASS=15 FAIL=0

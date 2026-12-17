@@ -1,0 +1,15 @@
+sequence,daemon,case,verdict,detail
+1,off,1,PASS,"IPv4 HW offload, request arrives with ttl 63            rx=20/20 cpu_tx=0 ttl=63"
+1,off,2,PASS,IPv4 TTL=1 exception trapped to CPU                     time_exceeded=5/5
+1,off,3,PASS,"IPv6 HW offload, request arrives with hop limit 63      rx=20/20 cpu_tx=0 hlim=63"
+1,off,4,PASS,IPv6 Hop Limit=1 exception trapped to CPU               time_exceeded=5/5
+1,off,5,PASS,GW_MAC_ERR: non-switch DMAC on routed prefix bridged    rx=10/10 ttl at the gateway=64 (want 64)
+1,off,6,PASS,"LPM: /28 blackhole beats /24, delete restores HW /24    bh=0/5 sent=6 restored=20/20 cpu_tx=0"
+1,off,7,PASS,Egress MAC change fallback + restore to HW offload      chg=10/10 back=20/20 cpu_tx=0
+2,on,1,PASS,"IPv4 HW offload, request arrives with ttl 63            rx=20/20 cpu_tx=0 ttl=63"
+2,on,2,PASS,IPv4 TTL=1 exception trapped to CPU                     time_exceeded=5/5
+2,on,3,PASS,"IPv6 HW offload, request arrives with hop limit 63      rx=20/20 cpu_tx=0 hlim=63"
+2,on,4,PASS,IPv6 Hop Limit=1 exception trapped to CPU               time_exceeded=5/5
+2,on,5,PASS,GW_MAC_ERR: non-switch DMAC on routed prefix bridged    rx=10/10 ttl at the gateway=64 (want 64)
+2,on,6,PASS,"LPM: /28 blackhole beats /24, delete restores HW /24    bh=0/5 sent=5 restored=20/20 cpu_tx=0"
+2,on,7,PASS,Egress MAC change fallback + restore to HW offload      chg=10/10 back=20/20 cpu_tx=0
