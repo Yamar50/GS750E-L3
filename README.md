@@ -4,6 +4,8 @@
 
 Unofficial OpenWrt firmware with LuCI, LACP, RSTP and hardware IPv4 and IPv6 routing. Keep configuration, passwords and SSH keys specific to each device.
 
+Already running this release? [Update ustpd separately](USTPD.md) without reflashing the firmware.
+
 ## Installation
 
 1. [Follow the installation guide](INSTALL.md) to install official OpenWrt from NETGEAR firmware. Use the following upgrade file only from OpenWrt.
