@@ -1,35 +1,29 @@
-# Building and validating GS750E-L3
+# Build both switch families
 
-Use the [complete source archive](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0/GS750E-L3-1.0.0-source.tar.zst) from Releases. The Git tree omits the large archives under `upstream/`. The release contains both the editable project and all nine pinned input archives. Check its outer SHA-256 first.
-
-Use Ubuntu 24.04 or a comparable case-sensitive Linux system with a fresh unprivileged build account. Allow at least 32 GiB of free space. Use absolute paths without spaces. No vendor image, switch backup or pre-existing key is needed. Install build prerequisites as administrator.
+Use the [full source archive](https://github.com/Yamar50/GS750E-L3/releases/download/v1.1.0/GS750E-L3-1.1.0-source.tar.zst) from Releases. The GitHub-generated zip omits the source cache. Both releases use the same source kit. Unpack on a case-sensitive Linux filesystem outside any Git working tree, in a directory without spaces. Use an unprivileged account with OpenWrt build prerequisites, Bash, GNU tar, Git, Python 3.10+, zstd and binutils. Leave room for two build trees. The build system may download additional host dependencies.
 
 ```sh
-sudo apt-get update
-sudo apt-get install build-essential clang flex bison g++ gawk gettext git libncurses-dev \
-  libssl-dev python3-setuptools rsync swig unzip zlib1g-dev file wget zstd libelf-dev \
-  python3-pyelftools patch perl bzip2 xz-utils squashfs-tools device-tree-compiler curl \
-  ca-certificates jq time
+tar --zstd -xf *-source.tar.zst
+cd switch-source
+bash build.sh
 ```
 
-Build as the unprivileged user. Start in the download directory. The commands extract the 1.0.0 sources into a new directory, skipping the original top-level folder. The build script creates the `work` directory.
+Use a fresh directory for each run. The script verifies the source archives, applies each target patch, builds both targets, stages LuCI using the GS750E build and compiles the common services with the RTL838x toolchain. Both targets use mips_24kc. The last stage adds the overlays and the generated GS750E bundle checksum.
 
-```sh
-mkdir GS750E-L3-1.0.0
-tar --zstd -xf GS750E-L3-1.0.0-source.tar.zst -C GS750E-L3-1.0.0 --strip-components=1
-cd GS750E-L3-1.0.0
-sha256sum --quiet -c SHA256SUMS
-JOBS=3 bash build.sh "$PWD/work"
-python3 tools/verify.py work/dist/*-sysupgrade.bin work/dist/*.tar.gz
-```
+| Directory | Output |
+|---|---|
+| build/ep/bin/targets/realtek/rtl838x | Separate GS316EP and GS316EPP factory and sysupgrade images |
+| build/gs/bin/targets/realtek/rtl839x | GS750E sysupgrade |
+| build/web | GS750E LuCI tarball |
 
-The output pair is in `work/dist/`. The current build script and release downloads use `GS750E-L3-1.0.0-sysupgrade.bin` and `GS750E-L3-1.0.0-luci.tar.gz`. Keep each image with its own bundle, since the image pins the bundle digest. Never publish your working directory or signing keys. To verify the downloaded release instead, point `tools/verify.py` at its two downloaded artifacts.
+Rename the chosen outputs as shown in the release. Use the LuCI bundle from the same build as the firmware. The published images used incremental build trees. A fresh build may differ in signing keys, toolchain or timestamps. Do not expect byte-identical output.
 
-The firmware and RAM bundle are unchanged from RC1. The device marker remains `1.0.0-rc1`. The original launcher is in `overlay/sbin/gs750e-luci-external`. The separate HTTP launcher in `tools/gs750e-luci-external` is installed after flashing as described in [LuCI setup](LUCI.md).
+## Sources and changes
 
-## Provenance and limits
+OpenWrt 2ceb5eb29b5ed7ded2830e44234dabeacef86c73, Linux 6.18.68. See sources/openwrt.tar.zst. The package feed snapshot and download cache are in sources/inputs.tar.zst. LuCI edae9ed926d82eeda5f9c1d4e2ef757aa8d13b08 and dependencies are in sources/. The ep and gs directories contain each seed, full target changes, tree ID, release marker, kernel configuration, installed package list and overlay. Additional files copied by install.sh do not appear in the package list. The gs package selection also builds optional modules for shared components.
 
-- The target is OpenWrt `r38580-87b6393560` on `realtek/rtl839x`. The archive contains the OpenWrt source, packages feed, LuCI, ustp and dependency cache. The build checks `upstream.sha256` and `reference/downloads.sha256` before use. The top-level OpenWrt configuration selects the GS750E, bonding and the on-link package. The kernel configuration is a reference, with local initramfs paths removed.
-- Both driver patches apply to the pinned tree. The `rstp/` transforms add status, port policy and fast aging to ustp. The application under `package/` handles neighbor routes. `overlay/` and `tools/stage.py` assemble a clean default system. LuCI lives in a separate RAM bundle.
-- The image contains the GS750E kernel, DTB, base packages and MIPS programs. The optional GUI bundle excludes debug data. Toolchain versions, generated keys and build timestamps can affect binary hashes. Use the verifier above on the matching firmware and UI bundle.
-- Device limit is 7,733,248 bytes for sysupgrade. The separate stock installer limit is smaller. No factory image is provided here.
+The driver changes include direct IPv4 host routes from OpenWrt PR 27702 (692b4c95845949c2a823f9bf8e78cde06df691f8), RSTP FDB aging and GS316 support including the per-model PoE changes from PR 27629 (130b276bc6e7f2d5541da4de2776de3fc816dffa). The first ten characters of each patched Git tree ID form its OpenWrt revision. Service overlays and LuCI are versioned by the release tag.
+
+See apps.sh for ustp 1be05eb1 and the port9, ports and fix transformations. app/ contains the host-route manager, optional port statistics and LuCI additions. app_payload.py, assemble.py and rstp-ui adapt the LuCI status panels, theme and network controls. The ep overlay adds the PoE view and RPC service.
+
+[Corresponding source](https://github.com/Yamar50/GS750E-L3/releases/download/v1.1.0/GS750E-L3-1.1.0-source.tar.zst) · [Checksums](SHA256SUMS) · [Editable build files](build/)

@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1. GS750Eの純正ファームウェアを1.0.1.8にする | 純正ファームウェアのWeb管理画面 | 純正ファームウェア1.0.1.8（`GS750E_V1.0.1.8.bix`）<br>※NETGEARの公式Webサイト等から入手してください。 | 純正ファームウェア1.0.1.8になっているか |
 | 2. 公式OpenWrt 24.10.0をインストールする | 純正ファームウェアのWeb管理画面 | [公式OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt公式配布ページ（ファイル一覧・SHA-256）](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | 公式OpenWrtに付属のLuCIで、概要画面にOpenWrt 24.10.0と表示されるか |
-| 3. 公式OpenWrtからGS750E-L3にアップグレードする | 段階2でインストールした公式OpenWrtのLuCI | [GS750E-L3-1.0.0-sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0/GS750E-L3-1.0.0-sysupgrade.bin) | SSHで `cat /rom/etc/gs750e-public` を実行すると `1.0.0-rc1` と表示されるか |
+| 3. 公式OpenWrtからGS750E-L3にアップグレードする | 段階2でインストールした公式OpenWrtのLuCI | [GS750E-L3-1.1.0-sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.1.0/GS750E-L3-1.1.0-sysupgrade.bin) | SSHで `cat /rom/etc/gs750e-public` を実行すると `1.1.0` と表示されるか |
 | 4. スイッチの管理や動作が正常に行えるか確認する。 | SSH<br>Web管理画面（LuCIを起動した場合のみ） | （使用しません） | 設定が保持され、SSH接続と端末間の通信ができるか |
 | 5. 純正ファームウェア1.0.1.8に戻す（任意） | GS750E-L3のSSH | 段階1の `GS750E_V1.0.1.8.bix` | 純正ファームウェア1.0.1.8に戻り、端末間でL2通信ができるか |
 
@@ -27,16 +27,16 @@
 純正ファームウェアのZIPファイルを展開し、3ファイルを同じフォルダーに置きます。次はmacOSの例です。Linuxでは `sha256sum` を使えます。値が異なる場合は書き込まず、配布元を確認してください。
 
 ```sh
-shasum -a 256 GS750E_V1.0.1.8.bix openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix GS750E-L3-1.0.0-sysupgrade.bin
+shasum -a 256 GS750E_V1.0.1.8.bix openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix GS750E-L3-1.1.0-sysupgrade.bin
 ```
 
 ```text
 68de7a697ea9f8ce07b1dba7e61d0c703023e4ec0c225b6bffa22fd93bc4ee02  GS750E_V1.0.1.8.bix
 c385266b34030527f84c4cdcf6acdbc51cad16fd1e3136cba8552fd076602297  openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix
-386c6b54c8227279dc0b8a47f0d096865e76fcdcb536b41ee98d412076ee12fc  GS750E-L3-1.0.0-sysupgrade.bin
+3ab417e4f3b81ce79b6b5a9a706ea38e5d85ff61b666b831c07c526f013d5ca0  GS750E-L3-1.1.0-sysupgrade.bin
 ```
 
-[公式OpenWrtのSHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [GS750E-L3のSHA-256](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0/SHA256SUMS)
+[公式OpenWrtのSHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [GS750E-L3のSHA-256](https://github.com/Yamar50/GS750E-L3/releases/download/v1.1.0/SHA256SUMS)
 
 ## 1. 純正ファームウェアを1.0.1.8にする
 
@@ -54,10 +54,9 @@ c385266b34030527f84c4cdcf6acdbc51cad16fd1e3136cba8552fd076602297  openwrt-24.10.
 
 ## 3. 公式OpenWrtからGS750E-L3にアップグレードする
 
-正式版1.0.0のファームウェアはRC1と同一です。機器内の識別子は `1.0.0-rc1` のままです。RC1を導入済みの場合、再書き込みは不要です。
 
 1. 公式OpenWrtのLuCIで **System → Backup / Flash Firmware → Flash new firmware image → Flash image…** を開きます。
-2. `GS750E-L3-1.0.0-sysupgrade.bin` をアップロードします。表示されたSHA-256を上の値と照合します。
+2. `GS750E-L3-1.1.0-sysupgrade.bin` をアップロードします。表示されたSHA-256を上の値と照合します。
 3. **Keep settings and retain the current configuration** のチェックを外し、**Continue** を押します。ここで **Force upgrade** が必要と表示されたら中止します。
 4. 再起動後の初期管理はSSHです。管理PCで `ssh root@192.168.1.1` を実行し、スイッチ上で `passwd` を実行します。更新でホスト鍵が変わる場合があります。警告が出たら、接続先の機種、MAC、接続経路を確認してから、その機器の鍵だけを更新してください。
 
@@ -77,7 +76,7 @@ ubus call service list '{"name":"ustpd"}'
 
 | 確認項目 | 合格の目安 |
 |---|---|
-| 機種・版数 | `netgear,gs750e`、`r38580-87b6393560`、`1.0.0-rc1` |
+| 機種・版数 | `netgear,gs750e`、`r-95e2ee2e64`、`1.1.0` |
 | 管理ポート | `carrier` が `1`。ギガビット対応のPCなら `speed` は `1000` |
 | 初期状態 | ASIC経路自動登録は `0`。`ustpd` のインスタンスは `running` が `true`。ブリッジのRSTP有効化は別設定 |
 | L2転送 | 3番の端末に `192.168.1.3/24` を設定し、管理PCから `ping -c 5 192.168.1.3` で応答を確認。下記のIPv6でも確認可能 |
@@ -140,7 +139,7 @@ ssh root@192.168.1.1
     set -e
     file=/tmp/GS750E_V1.0.1.8.bix
     [ "$(cat /tmp/sysinfo/board_name)" = "netgear,gs750e" ]
-    [ "$(cat /rom/etc/gs750e-public)" = "1.0.0-rc1" ]
+    [ "$(cat /rom/etc/gs750e-public)" = "1.1.0" ]
     [ -f "$file" ] && [ ! -L "$file" ] || exit 1
     [ "$(wc -c < "$file")" -eq 3594262 ]
     [ "$(sha256sum "$file")" = "68de7a697ea9f8ce07b1dba7e61d0c703023e4ec0c225b6bffa22fd93bc4ee02  $file" ]

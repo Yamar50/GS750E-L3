@@ -8,7 +8,7 @@ Install official OpenWrt through the stock firmware’s web interface, then upgr
 |---|---|---|---|
 | 1. Set the GS750E to stock firmware 1.0.1.8 | Stock firmware web interface | `GS750E_V1.0.1.8.bix` inside the vendor ZIP<br>Obtain the stock firmware from the official NETGEAR website or another trusted source. | Is the GS750E running stock firmware 1.0.1.8? |
 | 2. Install official OpenWrt 24.10.0 | Stock firmware web interface | [Official OpenWrt 24.10.0 factory.bix](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix)<br>[OpenWrt download page and SHA-256 checksums](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/) | Does the bundled LuCI overview show OpenWrt 24.10.0? |
-| 3. Upgrade from official OpenWrt to GS750E-L3 | LuCI included with OpenWrt in step 2 | [GS750E-L3-1.0.0-sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0/GS750E-L3-1.0.0-sysupgrade.bin) | Does `cat /rom/etc/gs750e-public` over SSH show `1.0.0-rc1`? |
+| 3. Upgrade from official OpenWrt to GS750E-L3 | LuCI included with OpenWrt in step 2 | [GS750E-L3-1.1.0-sysupgrade.bin](https://github.com/Yamar50/GS750E-L3/releases/download/v1.1.0/GS750E-L3-1.1.0-sysupgrade.bin) | Does `cat /rom/etc/gs750e-public` over SSH show `1.1.0`? |
 | 4. Verify that you can manage the switch and that it operates normally. | SSH<br>Web interface (only if LuCI is running) | None required | Are settings preserved, and do SSH and forwarding between hosts still work? |
 | 5. Restore stock firmware 1.0.1.8 (optional) | SSH on GS750E-L3 | `GS750E_V1.0.1.8.bix` from step 1 | Is stock firmware 1.0.1.8 running again, and does Layer 2 forwarding work between hosts? |
 
@@ -27,16 +27,16 @@ Never cut power, disconnect the cable or submit an update twice during flashing.
 Extract the stock ZIP, then check the files in one directory on the PC. Use `sha256sum` on Linux. Stop on any mismatch.
 
 ```sh
-shasum -a 256 GS750E_V1.0.1.8.bix openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix GS750E-L3-1.0.0-sysupgrade.bin
+shasum -a 256 GS750E_V1.0.1.8.bix openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix GS750E-L3-1.1.0-sysupgrade.bin
 ```
 
 ```text
 68de7a697ea9f8ce07b1dba7e61d0c703023e4ec0c225b6bffa22fd93bc4ee02  GS750E_V1.0.1.8.bix
 c385266b34030527f84c4cdcf6acdbc51cad16fd1e3136cba8552fd076602297  openwrt-24.10.0-realtek-rtl839x-netgear_gs750e-squashfs-factory.bix
-386c6b54c8227279dc0b8a47f0d096865e76fcdcb536b41ee98d412076ee12fc  GS750E-L3-1.0.0-sysupgrade.bin
+3ab417e4f3b81ce79b6b5a9a706ea38e5d85ff61b666b831c07c526f013d5ca0  GS750E-L3-1.1.0-sysupgrade.bin
 ```
 
-[OpenWrt SHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [GS750E-L3 SHA-256](https://github.com/Yamar50/GS750E-L3/releases/download/v1.0.0/SHA256SUMS)
+[OpenWrt SHA-256](https://downloads.openwrt.org/releases/24.10.0/targets/realtek/rtl839x/sha256sums) · [GS750E-L3 SHA-256](https://github.com/Yamar50/GS750E-L3/releases/download/v1.1.0/SHA256SUMS)
 
 ## 1. Start from NETGEAR 1.0.1.8
 
@@ -48,9 +48,8 @@ Use **Firmware Upgrade** again, this time selecting `openwrt-24.10.0-realtek-rtl
 
 ## 3. Upgrade from official OpenWrt to GS750E-L3
 
-Version 1.0.0 uses the same firmware as RC1. The device marker remains `1.0.0-rc1`. If you already have RC1 installed, you can skip reflashing.
 
-Use **System → Backup / Flash Firmware → Flash new firmware image → Flash image…** in LuCI. Select `GS750E-L3-1.0.0-sysupgrade.bin`. Compare the displayed SHA-256, uncheck **Keep settings and retain the current configuration**, then click **Continue**. Stop on any error or request to force this upgrade.
+Use **System → Backup / Flash Firmware → Flash new firmware image → Flash image…** in LuCI. Select `GS750E-L3-1.1.0-sysupgrade.bin`. Compare the displayed SHA-256, uncheck **Keep settings and retain the current configuration**, then click **Continue**. Stop on any error or request to force this upgrade.
 
 After the reboot, run `ssh root@192.168.1.1` from the PC. Check the physical unit, MAC and new host key before updating any old SSH trust entry. Run `passwd` on the switch before using the management UI. The optional RAM UI is loaded separately.
 
@@ -68,7 +67,7 @@ uci get gs750e_onlink.main.enabled
 ubus call service list '{"name":"ustpd"}'
 ```
 
-- Expect `netgear,gs750e`, `r38580-87b6393560`, `1.0.0-rc1`, carrier `1`, and speed `1000` with a gigabit peer. The route manager defaults to `0`. Look for `running` set to `true` for the RSTP daemon. Configuring a bridge is a separate step.
+- Expect `netgear,gs750e`, `r-95e2ee2e64`, `1.1.0`, carrier `1`, and speed `1000` with a gigabit peer. The route manager defaults to `0`. Look for `running` set to `true` for the RSTP daemon. Configuring a bridge is a separate step.
 - Assign `192.168.1.3/24` to the endpoint on port 3. Allow ICMP on that endpoint and run `ping -c 5 192.168.1.3` from the PC. After [HTTP setup and LuCI startup](LUCI.md), open [http://192.168.1.1/](http://192.168.1.1/), log in and check the port status. Reboot the switch, then verify the version, password and L2 traffic again. A manually loaded UI needs to be transferred again.
 - To verify forwarding without adding IPv4 addresses to the endpoints, use IPv6 link-local addresses. On macOS, find each wired address beginning with `fe80::` using `ifconfig`. Run `ping6 -c 5 fe80::1234%en0` from each endpoint. Substitute the other endpoint's address and the local sending interface name. Allow ping on each endpoint.
 - For an ASIC test, keep management on port 2. Use separate trusted VLANs on ports 3 and 4 with one endpoint each and a switch gateway in each subnet. Follow the [routing guide](L3.md) and compare hardware counters before and after IPv4 and IPv6 traffic between endpoints. Pinging only the switch cannot demonstrate offload. Restore any VLANs and routes changed for the test.
@@ -125,7 +124,7 @@ ssh root@192.168.1.1
     set -e
     file=/tmp/GS750E_V1.0.1.8.bix
     [ "$(cat /tmp/sysinfo/board_name)" = "netgear,gs750e" ]
-    [ "$(cat /rom/etc/gs750e-public)" = "1.0.0-rc1" ]
+    [ "$(cat /rom/etc/gs750e-public)" = "1.1.0" ]
     [ -f "$file" ] && [ ! -L "$file" ] || exit 1
     [ "$(wc -c < "$file")" -eq 3594262 ]
     [ "$(sha256sum "$file")" = "68de7a697ea9f8ce07b1dba7e61d0c703023e4ec0c225b6bffa22fd93bc4ee02  $file" ]

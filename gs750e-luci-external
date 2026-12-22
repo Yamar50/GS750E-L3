@@ -4,7 +4,7 @@
 set -eu
 umask 077
 ARTIFACT_SHA256=$(cat /etc/gs750e-luci.sha256)
-EXPECTED_BUILD='gs750e-lacp-physical-tx1-mdbfix1'
+EXPECTED_BUILD='GS750E-L3-1.1.0'
 BASE=/tmp/gs750e-luci
 LOCK=/var/run/gs750e-luci.lock
 child=
@@ -27,27 +27,6 @@ management_http() {
     printf '%s:80\n' "$addr"
 }
 
-# Companion update for the original RC1 image. Keep the ROM copy intact.
-install_rc1() {
-    target=/sbin/gs750e-luci-external
-    [ "$(cat /tmp/sysinfo/board_name)" = netgear,gs750e ] &&
-        [ "$(cat /rom/etc/gs750e-public)" = 1.0.0-rc1 ] || die 'Expected GS750E-L3 RC1'
-    [ ! -s /etc/gs750e-luci.listen ] || die 'Existing HTTPS configuration. No changes made.'
-    [ ! -e "$LOCK" ] || die 'Stop LuCI and wait for shutdown before installing'
-    management_http >/dev/null || die 'No management IPv4 address on lan'
-    if cmp -s "$0" "$target"; then echo 'HTTP launcher already installed'; return; fi
-    printf '%s  %s\n' f8afa756aba58982cbdf251d78b12d8121b6ee23707be51839e3ae59a0befede "/rom$target" |
-        sha256sum -c - >/dev/null && cmp -s "$target" "/rom$target" ||
-        die 'Unexpected or locally modified launcher. No changes made.'
-    tmp=$(mktemp /sbin/.gs750e-luci.XXXXXX)
-    trap 'rm -f "$tmp"' EXIT
-    cat "$0" > "$tmp"
-    sh -n "$tmp"
-    chmod 0755 "$tmp"
-    mv -f "$tmp" "$target"
-    trap - EXIT
-    echo 'HTTP launcher installed'
-}
 cleanup() {
     trap - EXIT INT TERM
     set +e
@@ -111,7 +90,6 @@ fetch() {
 }
 
 case "${1:-run}" in
-    install) install_rc1; exit ;;
     probe)
         file=$(mktemp /tmp/gs750e-luci-probe.XXXXXX)
         trap 'rm -f "$file"' EXIT
@@ -119,10 +97,11 @@ case "${1:-run}" in
         exit
         ;;
     run) ;;
-    *) echo 'Usage: gs750e-luci-external [run|probe|install]' >&2; exit 2 ;;
+    *) echo 'Usage: gs750e-luci-external [run|probe]' >&2; exit 2 ;;
 esac
 
-if ! mkdir "$LOCK" 2>/dev/null; then
+[ -f /tmp/gs750e-luci.tar.gz ] || [ -s /etc/gs750e-luci.url ] || exit 0
+if ! mkdir "$LOCK"  2>/dev/null; then
     log 'Another instance or stale mount exists; not starting a duplicate'
     exit 1
 fi
@@ -134,7 +113,8 @@ trap 'exit 0' INT TERM
 available=$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)
 [ "$available" -ge 20000 ] || { log 'Less than 20MiB available RAM; skipped'; exit 1; }
 awk -F: '$1=="root" && $2!="" && $2!~/^[!*]/ {ok=1} END {exit !ok}' /etc/shadow || { log 'Set the root password before starting LuCI'; exit 1; }
-[ ! -s /etc/gs750e-luci.listen ] || die 'Existing HTTPS configuration. HTTP skipped.'
+[ ! -s /etc/gs750e-luci.listen ] || die 'Review previous listener configuration before enabling the GUI.'
+[ ! -s /etc/gs750e-luci.conf ] || die 'Migrate previous settings before enabling the GUI.'
 
 if awk '$2=="/usr" {found=1} END {exit !found}' /proc/mounts; then
     log 'A previous /usr overlay is still mounted; skipped'
@@ -148,8 +128,11 @@ if ! fetch "$BASE/download.tar.gz"; then
 fi
 rm -rf "$BASE/payload"
 mkdir -p "$BASE/payload"
+chmod 755 "$BASE" "$BASE/payload"
+umask 022
 tar -xzf "$BASE/download.tar.gz" -C "$BASE/payload"
 rm -f "$BASE/download.tar.gz"
+umask 077
 HTTP_LISTEN=$(management_http) || die 'No management IPv4 address on lan. HTTP skipped.'
 mkdir -p /www
 for name in luci luci_plugins; do
@@ -175,12 +158,17 @@ www_mounted=1
 rm -f /tmp/luci-indexcache.* /tmp/luci-modulecache/* 2>/dev/null || :
 /etc/init.d/rpcd restart
 
-/usr/sbin/uhttpd -f -p "$HTTP_LISTEN" -h /www -D -x /cgi-bin \
+set -- -p "$HTTP_LISTEN"
+if [ -e /etc/gs750e-luci.https ]; then
+    [ -s /etc/gs750e-luci.crt ] && [ -s /etc/gs750e-luci.key ] || die 'Missing HTTPS certificate or key'
+    set -- -s "${HTTP_LISTEN%:80}:443" -C /etc/gs750e-luci.crt -K /etc/gs750e-luci.key
+fi
+/usr/sbin/uhttpd -f "$@" -h /www -D -x /cgi-bin \
     -o /cgi-bin/luci -O /usr/share/ucode/luci/uhttpd.uc -u /ubus \
     -t 60 -T 30 -n 3 -N 20 -k 20 > "$BASE/uhttpd.log" 2>&1 &
 child=$!
 sleep 1
 kill -0 "$child"
 touch "$BASE/ready"
-log "GUI running from RAM; HTTP=$HTTP_LISTEN"
+log "GUI running from RAM; management IP=${HTTP_LISTEN%:80}"
 wait "$child"
